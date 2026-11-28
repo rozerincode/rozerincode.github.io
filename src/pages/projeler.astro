@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROJELER } from '../data/projeler';
+import { SITE } from '../consts';
+---
+
+<BaseLayout title="Projeler" description="Üzerinde çalıştığım ve tamamladığım yazılım projeleri.">
+  <div class="container page-hero">
+    <h1>Projeler</h1>
+    <p class="lede">Öğrendiklerimi uyguladığım işler: gömülü sistemlerden mobil uygulamaya, masaüstünden web'e.</p>
+  </div>
+
+  <div class="container">
+    <div class="projects">
+      {
+        PROJELER.map((p) => (
+          <article class="project">
+            <div class="project-top">
+              <h2>{p.ad}</h2>
+              <span class:list={['status', p.durum === 'Tamamlandı' ? 'done' : 'wip']}>{p.durum}</span>
+            </div>
+            <p>{p.aciklama}</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler">
+              {p.teknolojiler.map((t) => (
+                <li class="badge">{t}</li>
+              ))}
+            </ul>
+            {p.link && (
+              <a class="link-arrow project-link" href={p.link} target="_blank" rel="noopener">
+                GitHub'da incele ↗
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="more">
+      Diğer çalışmalarım için <a href={SITE.github} target="_blank" rel="noopener">GitHub profilime</a> göz atabilirsin.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .project-top {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .project h2 {
+    font-size: 1.25rem;
+  }
+
+  .project p {
+    margin: 0;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+
+  .status {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid currentColor;
+  }
+
+  .status.done {
+    color: var(--ink);
+  }
+
+  .status.wip {
+    color: var(--accent);
+  }
+
+  .project-link {
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  .more {
+    margin-top: 40px;
+    color: var(--ink-soft);
+  }
+
+  .more a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 400px) {
+    .projects {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

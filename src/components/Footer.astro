@@ -1,0 +1,109 @@
+---
+import { NAV, SITE } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-about">
+      <a href="/" class="footer-brand">{SITE.title}</a>
+      <p>Öğrendiklerimi sade bir dille not ettiğim küçük köşem. Teknoloji kavramları ve İngilizce üzerine.</p>
+    </div>
+
+    <nav aria-label="Alt menü" class="footer-col">
+      <h2>Sayfalar</h2>
+      <ul>
+        {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/etiketler/">Etiketler</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Takip et</h2>
+      <ul>
+        <li><a href={SITE.github} rel="me noopener" target="_blank">GitHub</a></li>
+        <li><a href="/rss.xml">RSS beslemesi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} {SITE.author}</span>
+    <span>Astro ile yapıldı</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-soft);
+    font-size: 0.9375rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
+
+  .footer-brand {
+    font-weight: 700;
+    font-size: 1.125rem;
+    text-decoration: none;
+  }
+
+  .footer-about p {
+    color: var(--ink-soft);
+    max-width: 40ch;
+    margin: 8px 0 0;
+  }
+
+  .footer-col h2 {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .footer-col a {
+    text-decoration: none;
+  }
+
+  .footer-col a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    padding-bottom: 28px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 720px) {
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-about {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

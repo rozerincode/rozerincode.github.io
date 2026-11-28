@@ -1,0 +1,82 @@
+---
+import { CATEGORIES } from '../consts';
+import { formatDate, readingTime, type Post } from '../utils';
+
+interface Props {
+  post: Post;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { post, headingLevel: H = 'h3' } = Astro.props;
+const { title, description, date, category } = post.data;
+---
+
+<article class="card" data-category={category}>
+  <span class="badge">{CATEGORIES[category].label}</span>
+  <H class="card-title">
+    <a href={`/yazilar/${post.id}/`}>{title}</a>
+  </H>
+  <p class="card-desc">{description}</p>
+  <div class="meta">
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    <span class="dot" aria-hidden="true"></span>
+    <span>{readingTime(post.body)} dk okuma</span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .badge {
+    align-self: flex-start;
+  }
+
+  .card-title {
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .card-title a {
+    text-decoration: none;
+  }
+
+  /* Kartın tamamı tıklanabilir */
+  .card-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  .card-title a:focus-visible {
+    outline: none;
+  }
+
+  .card-title a:focus-visible::after {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .card-desc {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    flex: 1;
+  }
+</style>

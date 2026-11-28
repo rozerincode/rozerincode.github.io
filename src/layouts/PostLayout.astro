@@ -1,0 +1,268 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { CATEGORIES, SITE } from '../consts';
+import { formatDate, readingTime, slugify, type Post } from '../utils';
+
+interface Props {
+  post: Post;
+  prev?: Post;
+  next?: Post;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { post, prev, next, headings } = Astro.props;
+const { title, description, date, updated, category, tags } = post.data;
+const toc = headings.filter((h) => h.depth === 2);
+const cat = CATEGORIES[category];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  dateModified: (updated ?? date).toISOString(),
+  inLanguage: 'tr-TR',
+  author: { '@type': 'Person', name: SITE.author, url: SITE.github },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<BaseLayout title={title} description={description} type="article" publishedTime={date}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="post">
+    <header class="container post-hero">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/yazilar/">Yazılar</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/kategori/${category}/`}>{cat.label}</a>
+      </nav>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <div class="meta">
+        <span>{SITE.author}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>{readingTime(post.body)} dk okuma</span>
+        {
+          updated && (
+            <>
+              <span class="dot" aria-hidden="true" />
+              <span>
+                Güncellendi: <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+              </span>
+            </>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="container post-body">
+      <div class="prose">
+        <slot />
+      </div>
+
+      {
+        toc.length > 2 && (
+          <aside class="toc" aria-label="İçindekiler">
+            <h2>Bu yazıda</h2>
+            <ol>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )
+      }
+    </div>
+
+    <footer class="container post-footer">
+      {
+        tags.length > 0 && (
+          <div class="post-tags">
+            <h2 class="sr-only">Etiketler</h2>
+            <ul class="tag-list">
+              {tags.map((t) => (
+                <li>
+                  <a class="badge" href={`/etiketler/${slugify(t)}/`}>
+                    #{t}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <nav class="pager" aria-label="Diğer yazılar">
+        {
+          prev ? (
+            <a class="pager-link" href={`/yazilar/${prev.id}/`} rel="prev">
+              <span class="pager-label">← Önceki yazı</span>
+              <span class="pager-title">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a class="pager-link next" href={`/yazilar/${next.id}/`} rel="next">
+              <span class="pager-label">Sonraki yazı →</span>
+              <span class="pager-title">{next.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-hero {
+    padding-top: 48px;
+    padding-bottom: 36px;
+    max-width: calc(var(--prose) + 48px);
+    margin-left: max(0px, calc((100% - var(--container)) / 2));
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  .crumbs a {
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .post-hero h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 700;
+  }
+
+  .post-hero .meta {
+    margin-top: 20px;
+  }
+
+  .post-body {
+    display: grid;
+    grid-template-columns: minmax(0, var(--prose)) 220px;
+    gap: 56px;
+    align-items: start;
+    padding-top: 8px;
+  }
+
+  .toc {
+    position: sticky;
+    top: 96px;
+    font-size: 0.875rem;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+  }
+
+  .toc h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .toc a {
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .toc a:hover {
+    color: var(--accent);
+  }
+
+  .post-footer {
+    max-width: calc(var(--prose) + 48px);
+    margin-left: max(0px, calc((100% - var(--container)) / 2));
+    padding-top: 40px;
+  }
+
+  .post-tags {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-top: 32px;
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+
+  .pager-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .pager-link.next {
+    text-align: right;
+    grid-column: 2;
+  }
+
+  .pager-label {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .pager-title {
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    .post-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .toc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+
+    .pager-link.next {
+      grid-column: 1;
+    }
+  }
+</style>

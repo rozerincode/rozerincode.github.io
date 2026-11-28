@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const ilgiAlanlari = [
+  { baslik: 'Yazılım', metin: 'Web, mobil (Flutter) ve masaüstü (C#) tarafında küçük ama gerçek projeler geliştiriyorum.' },
+  { baslik: 'Yapay zeka', metin: 'Görüntü işleme ve Python ile yapay zekanın gerçek sistemlerde nasıl kullanıldığını öğreniyorum.' },
+  { baslik: 'Endüstriyel otomasyon', metin: 'Arduino, sensörler ve PLC ile yazılımın fiziksel dünyaya dokunduğu noktayı keşfediyorum.' },
+  { baslik: 'İngilizce', metin: 'Teknik kaynakları rahat okumak için İngilizcemi geliştiriyor, öğrendiklerimi not ediyorum.' },
+];
+---
+
+<BaseLayout title="Hakkımda" description="Rozerin Deveci kimdir, ne yapar ve bu blogu neden yazıyor?">
+  <div class="container page-hero">
+    <h1>Hakkımda</h1>
+    <p class="lede">Kısaca kim olduğumu, ne yaptığımı ve bu siteyi neden tuttuğumu anlatıyorum.</p>
+  </div>
+
+  <div class="container about">
+    <div class="about-main prose">
+      <p>
+        Merhaba! Ben <strong>Rozerin Deveci</strong>, bilgisayar mühendisliği öğrencisiyim. Yazılımın ekranda kalmayıp
+        gerçek dünyaya dokunduğu yerler ilgimi çekiyor: bir sensörden gelen veri, bir makineyi yöneten kod ya da bir
+        görüntüden anlam çıkaran bir model.
+      </p>
+      <p>
+        Bu blogu, öğrendiklerimi kalıcı hale getirmek için tutuyorum. Bir konuyu gerçekten anladığımı, onu sade bir
+        dille yazabildiğimde fark ediyorum. Yazdıklarım iki ana başlık altında toplanıyor:{" "}
+        <a href="/kategori/teknoloji/">teknoloji kavramları</a> ve <a href="/kategori/ingilizce/">İngilizce öğrenme notları</a>.
+      </p>
+
+      <h2>Bu blogda neler bulacaksın?</h2>
+      <ul>
+        <li>Karmaşık görünen teknik kavramların benzetmelerle ve küçük örneklerle anlatımı</li>
+        <li>İngilizcede sık karıştırılan yapılar ve kalıplar</li>
+        <li>Projelerim ve öğrenme yolculuğumdan notlar</li>
+      </ul>
+
+      <h2>Hedefim</h2>
+      <p>
+        Yazılım, yapay zeka ve otomasyon tarafında kendimi geliştirip, staj ve ilk iş deneyimlerime donanımlı bir şekilde
+        hazırlanmak. Bu yolda öğrendiğim her şeyi burada paylaşmaya devam edeceğim.
+      </p>
+
+      <h2>İletişim</h2>
+      <p>
+        Bir yazıyla ilgili sorun, önerin ya da bir hatayı fark ettiysen bana
+        <a href={SITE.github} target="_blank" rel="noopener">GitHub</a> üzerinden ulaşabilirsin.
+      </p>
+    </div>
+
+    <aside class="about-side" aria-label="İlgi alanları">
+      <div class="avatar" aria-hidden="true">R</div>
+      <h2>İlgi alanlarım</h2>
+      <ul>
+        {
+          ilgiAlanlari.map((i) => (
+            <li>
+              <strong>{i.baslik}</strong>
+              <span>{i.metin}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn-primary" href={SITE.github} target="_blank" rel="noopener">GitHub profilim</a>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .about-main > p:first-child {
+    margin-top: 0;
+  }
+
+  .about-side {
+    position: sticky;
+    top: 96px;
+    padding: 28px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .about-side h2 {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+
+  .about-side ul {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .about-side li {
+    display: grid;
+    gap: 2px;
+    font-size: 0.9375rem;
+  }
+
+  .about-side li span {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 880px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-side {
+      position: static;
+    }
+  }
+</style>

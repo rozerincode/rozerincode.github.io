@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { CATEGORIES, type CategoryKey } from '../consts';
+import { getPosts } from '../utils';
+
+const posts = await getPosts();
+const latest = posts.slice(0, 3);
+const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
+  key,
+  ...CATEGORIES[key],
+  posts: posts.filter((p) => p.data.category === key),
+}));
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="eyebrow">Teknoloji &amp; İngilizce notları</span>
+        <h1>Merhaba, ben Rozerin.<br /><span class="hl">Öğrendiklerimi</span> buraya yazıyorum.</h1>
+        <p class="lede">
+          Bilgisayar mühendisliği öğrencisiyim. Her yeni kavram küçük bir keşif; burada onları sade bir dille
+          biriktiriyorum, belki senin de işine yarar.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/yazilar/">Yazıları oku</a>
+          <a class="btn btn-ghost" href="/hakkimda/">Beni tanı</a>
+        </div>
+      </div>
+
+      <dl class="hero-stats" aria-label="Blog özeti">
+        <div>
+          <dt>Yazı</dt>
+          <dd>{posts.length}</dd>
+        </div>
+        {
+          byCategory.map((c) => (
+            <div>
+              <dt>{c.label}</dt>
+              <dd>{c.posts.length}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Son yazılar</h2>
+          <p>En son eklediğim notlar.</p>
+        </div>
+        <a class="link-arrow" href="/yazilar/">Tümünü gör →</a>
+      </div>
+      <div class="grid">
+        {latest.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    byCategory.map((c) => (
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>{c.title}</h2>
+              <p>{c.description}</p>
+            </div>
+            <a class="link-arrow" href={`/kategori/${c.key}/`}>
+              {c.label} yazıları →
+            </a>
+          </div>
+          <div class="grid">
+            {c.posts.slice(0, 3).map((post) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 72px 0 48px;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .hl {
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 35%, transparent) 62%);
+  }
+
+  .hero .lede {
+    margin-top: 20px;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .hero-stats {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    min-width: 180px;
+  }
+
+  .hero-stats div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+  }
+
+  .hero-stats dt {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .hero-stats dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      padding: 44px 0 24px;
+    }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .hero-stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero-stats div {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 0;
+      padding: 12px 16px;
+    }
+  }
+</style>

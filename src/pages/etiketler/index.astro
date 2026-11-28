@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllTags, getPosts } from '../../utils';
+
+const tags = getAllTags(await getPosts());
+---
+
+<BaseLayout title="Etiketler" description="Yazıları konularına göre keşfet.">
+  <div class="container page-hero">
+    <h1>Etiketler</h1>
+    <p class="lede">Yazıları konularına göre keşfet.</p>
+  </div>
+  <div class="container">
+    <ul class="tag-cloud">
+      {
+        tags.map((t) => (
+          <li>
+            <a href={`/etiketler/${t.slug}/`}>
+              #{t.name} <span class="count">{t.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tag-cloud a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+  }
+
+  .tag-cloud a:hover {
+    transform: translateY(-2px);
+    color: var(--accent);
+  }
+
+  .count {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 0.75rem;
+  }
+</style>

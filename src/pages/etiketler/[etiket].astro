@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getAllTags, getPosts, slugify, type Post } from '../../utils';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return getAllTags(posts).map((tag) => ({
+    params: { etiket: tag.slug },
+    props: {
+      name: tag.name,
+      posts: posts.filter((p) => p.data.tags.some((t) => slugify(t) === tag.slug)),
+    },
+  }));
+}
+
+interface Props {
+  name: string;
+  posts: Post[];
+}
+
+const { name, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${name}`} description={`"${name}" etiketli yazılar.`}>
+  <div class="container page-hero">
+    <span class="eyebrow">Etiket</span>
+    <h1>#{name}</h1>
+    <p class="lede">Bu etiketle {posts.length} yazı var.</p>
+  </div>
+  <div class="container">
+    <div class="grid">
+      {posts.map((post) => <PostCard post={post} headingLevel="h2" />)}
+    </div>
+    <p class="back"><a class="link-arrow" href="/etiketler/">← Tüm etiketler</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .back {
+    margin-top: 40px;
+  }
+</style>

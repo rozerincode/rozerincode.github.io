@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES, type CategoryKey } from '../../consts';
+import { getPosts } from '../../utils';
+
+const posts = await getPosts();
+const keys = Object.keys(CATEGORIES) as CategoryKey[];
+---
+
+<BaseLayout title="Yazılar" description="Teknoloji kavramları ve İngilizce öğrenme üzerine yazdığım tüm yazılar.">
+  <div class="container page-hero">
+    <h1>Yazılar</h1>
+    <p class="lede">Teknoloji ve İngilizce üzerine yazdığım her şey burada. Toplam {posts.length} yazı.</p>
+  </div>
+
+  <div class="container">
+    <div class="filters" role="group" aria-label="Kategoriye göre filtrele">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">Tümü</button>
+      {
+        keys.map((k) => (
+          <button type="button" class="chip" data-filter={k} aria-pressed="false">
+            {CATEGORIES[k].label}
+          </button>
+        ))
+      }
+      <a class="chip chip-link" href="/etiketler/">Etiketler</a>
+    </div>
+
+    <div class="grid" id="post-grid">
+      {posts.map((post) => <PostCard post={post} headingLevel="h2" />)}
+    </div>
+    <p class="empty" id="empty" hidden>Bu kategoride henüz yazı yok.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#post-grid > .card');
+  const empty = document.getElementById('empty');
+
+  function apply(filter: string) {
+    let visible = 0;
+    cards.forEach((card) => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter ?? 'all';
+      apply(f);
+      const url = new URL(location.href);
+      if (f === 'all') url.searchParams.delete('kategori');
+      else url.searchParams.set('kategori', f);
+      history.replaceState(null, '', url);
+    }),
+  );
+
+  const initial = new URLSearchParams(location.search).get('kategori');
+  if (initial) apply(initial);
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .chip {
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .chip:hover {
+    background: var(--surface-soft);
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .chip-link {
+    border-style: dashed;
+  }
+
+  .empty {
+    color: var(--ink-soft);
+  }
+
+  :global(#post-grid > .card[hidden]) {
+    display: none;
+  }
+</style>

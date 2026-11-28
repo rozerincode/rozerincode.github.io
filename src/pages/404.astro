@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sayfa bulunamadı" description="Aradığın sayfa burada değil.">
+  <div class="container nf">
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Bu sayfa burada değil</h1>
+    <p class="lede">Adres yanlış yazılmış ya da sayfa taşınmış olabilir. HTTP diliyle: <code>404 Not Found</code>.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Ana sayfaya dön</a>
+      <a class="btn btn-ghost" href="/yazilar/">Yazılara göz at</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    text-align: center;
+  }
+
+  .code {
+    font-size: clamp(5rem, 18vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    margin: 0 0 8px;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+  }
+
+  .nf h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+  }
+
+  .nf .lede {
+    margin-inline: auto;
+  }
+
+  .nf code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+</style>
