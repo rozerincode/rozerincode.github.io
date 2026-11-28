@@ -1,0 +1,120 @@
+# CLAUDE.md — Rozerin Deveci Blog
+
+Bu dosya, yeni bir oturumda projeye kaldığımız yerden devam edebilmek için yazıldı. Önce bunu oku, sonra **Durum ve sıradaki işler** bölümüne bak.
+
+## Proje özeti
+
+- **Ne:** Rozerin Deveci'nin kişisel blogu. Konular: teknoloji kavramları ve İngilizce öğrenme notları. Okur kitlesi yeni başlayanlar.
+- **Canlı adres:** https://rozerincode.github.io
+- **Repo:** https://github.com/rozerincode/rozerincode.github.io (public, ana dal: `main`)
+- **Teknoloji:** Astro 7 (statik çıktı), TypeScript, saf CSS. UI framework ve Tailwind yok.
+- **Dil:** Site içeriği, commit mesajları ve kullanıcıyla iletişim **Türkçe**.
+
+## Komutlar
+
+```bash
+npm install        # bağımlılıklar
+npm run dev        # http://localhost:4321
+npm run check      # astro check (tip kontrolü) — 0 hata olmalı
+npm run build      # dist/ üretir — 26+ sayfa, hatasız
+npm run preview    # build'i yerelde sunar
+```
+
+Elle deploy komutu **yok**. Yayın tamamen GitHub Actions ile yapılıyor (aşağıya bak).
+
+## Yayın (deploy)
+
+- `main`'e yapılan her push → `.github/workflows/deploy.yml` → `npm ci` → `astro check` → `build` → GitHub Pages.
+- Pages ayarı: `build_type = workflow`. Eski `gh-pages` dalı repoda duruyor ama **kullanılmıyor**, silinebilir.
+- Push'tan sonra doğrulama: `gh run watch <id> --exit-status`, ardından canlı adresi `curl` ile kontrol et.
+- gh CLI token kapsamları: `repo`, `workflow`, `gist`, `read:org`.
+
+## Klasör yapısı
+
+```text
+src/
+  content/yazilar/*.md    # Blog yazıları (dosya adı = URL: /yazilar/<dosya-adi>/)
+  content.config.ts       # Yazı şeması (zod)
+  consts.ts               # SITE bilgileri, NAV menüsü, CATEGORIES, doğrulama/sayaç anahtarları
+  utils.ts                # getPosts, readingTime, slugify (Türkçe karakter dönüşümlü), formatDate, getAllTags
+  data/projeler.ts        # Projeler sayfasının verisi
+  components/             # BaseHead (SEO/OG/tema betiği), Header, Footer, PostCard
+  layouts/                # BaseLayout, PostLayout (içindekiler, etiketler, önceki/sonraki, JSON-LD)
+  pages/                  # index, yazilar/, yazilar/[...slug], kategori/[kategori], etiketler/, hakkimda,
+                          # projeler, 404, rss.xml.ts, robots.txt.ts
+  styles/global.css       # Tema değişkenleri + .prose (Markdown) stilleri
+public/                   # favicon.svg, og-default.png (1200x630), .nojekyll
+```
+
+## Yeni yazı ekleme
+
+`src/content/yazilar/<kebab-case-ascii>.md`:
+
+```yaml
+---
+title: 'Başlık'
+description: 'Tek cümle, en fazla 160 karakter (şema sınırı 200).'
+date: 2026-12-01
+category: teknoloji   # veya: ingilizce (başka değer şemadan geçmez)
+tags: [küçük-harf, türkçe]   # 2–4 etiket; slug'a otomatik çevrilir
+draft: false          # true ise üretimde yayınlanmaz
+# updated: 2026-12-10 # isteğe bağlı
+---
+```
+
+Yazım kuralları:
+- Gövdede `#` (H1) yok; `##` ve `###` kullan. 3'ten fazla `##` varsa içindekiler kutusu otomatik çıkar.
+- Ton: samimi, sade ama teknik olarak doğru. Bir benzetme, somut örnek, gerekirse dil etiketli kod bloğu, bir `>` ipucu kutusu ve sonda `## Kısaca` (3–5 madde).
+- Emoji yok. Siteler arası iç linkler `/yazilar/<slug>/` biçiminde.
+- Yeni kategori eklemek için hem `content.config.ts` içindeki `z.enum` hem `consts.ts` içindeki `CATEGORIES` güncellenmeli.
+
+## Tasarım kuralları
+
+- Pembe palet **korunacak** (kullanıcı kararı). Renkler sadece `global.css` içindeki CSS değişkenlerinden okunur. Sabit renk kodu yazma.
+  - Açık tema: `--bg #f7c6d3`, `--ink #6b1436`, `--ink-soft #8a2e52` (kontrast için koyulaştırıldı, açmayın), `--accent #d6336c`
+  - Koyu tema: `:root[data-theme='dark']` (mürdüm tonları). Tema `localStorage.theme` içinde saklanıyor.
+- `--accent` pembe zemin üzerinde küçük metin için yetersiz kontrast veriyor. Sadece vurgu, çizgi ve beyaz kart içinde kullan.
+- Yazı tipi Poppins (Google Fonts). Yerleşim: `.container` (1080px), yazılar `--prose` (68ch).
+- Mobil kırılımlar: 720px (menü hamburgere döner), 640px, 960px (içindekiler gizlenir).
+- Görsel değişikliklerden sonra masaüstünde (1366px), mobilde (390px, iframe yöntemi) ve koyu temada ekran görüntüsüyle kontrol et. Headless Chrome 500px'in altını düzgün çizemiyor; mobil için 390px genişliğinde iframe kullan.
+
+## Gizlilik ve git kuralları
+
+- Commit kimliği **repo-yerel**: `Rozerin` / GitHub noreply adresi. Global git ayarına dokunma.
+- Kullanıcının okul adı ve e-posta adresi sitede, commit'lerde ve bu dosyada **yer almaz**.
+- `PlaySmart` reposu private: Projeler sayfasında linksiz anılıyor. Kod linki eklenmez.
+- Commit mesajları Türkçe, sonunda `Co-Authored-By` satırı bulunur.
+- Uzak dal silme gibi geri alınamaz işlemler için kullanıcıdan onay al.
+
+## Çalışma düzeni (orkestra modu)
+
+- Global kural: Claude patron, `agy` çırak. Yazı taslağı, README ve benzeri hacimli ama basit işler agy'ye verilir. Mimari, hata ayıklama, git ve son kontrol Claude'da kalır.
+- agy headless bilinen sorun: Prompt'un başına **"HİÇBİR ARAÇ, KOMUT VEYA DOSYA İŞLEMİ KULLANMA, cevabı doğrudan metin olarak yaz"** yazılmazsa boş döner. Görev metnini dosyaya yaz, bash'ten `agy -p "..." --mode plan` ile çalıştır. Paralel işler için `&` + `wait` kullan.
+- agy'nin yazdığı her içerik teknik doğruluk açısından kontrol edilir. Aşırı genellemeler yumuşatılır.
+
+## Tamamlandı sayılması için
+
+1. `npm run check` → 0 hata, 0 uyarı
+2. `npm run build` → hatasız
+3. Görsel kontrol (görsel değişiklik varsa)
+4. Push → Actions başarılı → canlı adres 200 dönüyor
+
+## Durum ve sıradaki işler
+
+_Son güncelleme: 2026-11-28_
+
+**Tamamlandı**
+- Statik HTML'den Astro'ya geçiş; yeni tasarım, koyu tema, mobil uyum
+- 5 yazı: api-nedir, onbellek-cache, http-istek-yanit, used-to-would, make-do-farki
+- Hakkımda ve Projeler sayfaları; kategori, etiket, RSS, sitemap, robots, 404, SEO/OG/JSON-LD
+- GitHub Actions ile otomatik yayın
+- Google Search Console: sahiplik doğrulandı (`SITE.googleVerification`), `sitemap-index.xml` gönderildi
+
+**Bekleyen**
+- [ ] GoatCounter: Kullanıcı hesap açıp kod adını verecek → `SITE.goatcounter` alanına yaz, push et, canlıda `gc.zgo.at/count.js` etiketinin çıktığını doğrula
+- [ ] Kullanıcı yazıları ve Hakkımda metnini kendi sesine göre düzenleyecek (agy'nin uydurduğu kişisel anı cümleleri var)
+- [ ] Hakkımda'ya fotoğraf ve LinkedIn/e-posta (kullanıcı verirse)
+- [ ] Repodaki kullanılmayan `gh-pages` dalı silinecek (kullanıcı onayıyla)
+
+**Sonraya bırakılanlar (15+ yazıdan sonra)**
+- Site içi arama (Pagefind), yorumlar (giscus), kendi alan adı
