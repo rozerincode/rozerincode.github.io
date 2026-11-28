@@ -25,6 +25,9 @@ Elle deploy komutu **yok**. Yayın tamamen GitHub Actions ile yapılıyor (aşa�
 ## Yayın (deploy)
 
 - `main`'e yapılan her push → `.github/workflows/deploy.yml` → `npm ci` → `astro check` → `build` → GitHub Pages.
+- PR'larda aynı workflow sadece derleme testi yapar, yayın yapmaz.
+- Dependabot (`.github/dependabot.yml`): npm haftalık (pazartesi), Actions aylık. PR testi geçerse birleştirilebilir. Kırılırsa nedeni araştır: büyük sürüm uyumsuzluğunda `ignore` kuralı ekle ve PR'ı açıklamalı kapat.
+  - Aktif ignore: `typescript` semver-major (`@astrojs/check` 0.9.x sadece ^5 || ^6 destekliyor). Destek gelince kaldır.
 - Pages ayarı: `build_type = workflow`. Eski `gh-pages` dalı repoda duruyor ama **kullanılmıyor**, silinebilir.
 - Push'tan sonra doğrulama: `gh run watch <id> --exit-status`, ardından canlı adresi `curl` ile kontrol et.
 - gh CLI token kapsamları: `repo`, `workflow`, `gist`, `read:org`.
@@ -74,7 +77,9 @@ Yazım kuralları:
   - Açık tema: `--bg #f7c6d3`, `--ink #6b1436`, `--ink-soft #8a2e52` (kontrast için koyulaştırıldı, açmayın), `--accent #d6336c`
   - Koyu tema: `:root[data-theme='dark']` (mürdüm tonları). Tema `localStorage.theme` içinde saklanıyor.
 - `--accent` pembe zemin üzerinde küçük metin için yetersiz kontrast veriyor. Sadece vurgu, çizgi ve beyaz kart içinde kullan.
-- Yazı tipi Poppins (Google Fonts). Yerleşim: `.container` (1080px), yazılar `--prose` (68ch).
+- Yazı tipi Poppins, **siteyle birlikte sunuluyor** (`@fontsource/poppins`, latin + latin-ext, 400/500/600/700). Google Fonts'a geri dönme (gizlilik). 4 dosya preload ediliyor, ölçüleri eşitlenmiş `'Poppins Fallback'` sayesinde CLS 0. Yeni bir yazı tipi ağırlığı eklenirse `BaseHead.astro` içine hem latin hem latin-ext import'unu ekle.
+- Kalite çıtası: Lighthouse'ta her kategori ≥ 95 (şu an 99–100). Büyük görsel ya da yerleşim değişikliğinden sonra ölç: `CHROME_PATH=... npx lighthouse@12 <url> --preset=desktop`.
+- Yerleşim: `.container` (1080px), yazılar `--prose` (68ch).
 - Mobil kırılımlar: 720px (menü hamburgere döner), 640px, 960px (içindekiler gizlenir).
 - Görsel değişikliklerden sonra masaüstünde (1366px), mobilde (390px, iframe yöntemi) ve koyu temada ekran görüntüsüyle kontrol et. Headless Chrome 500px'in altını düzgün çizemiyor; mobil için 390px genişliğinde iframe kullan.
 
@@ -109,6 +114,8 @@ _Son güncelleme: 2026-11-28_
 - Hakkımda ve Projeler sayfaları; kategori, etiket, RSS, sitemap, robots, 404, SEO/OG/JSON-LD
 - GitHub Actions ile otomatik yayın
 - Google Search Console: sahiplik doğrulandı (`SITE.googleVerification`), `sitemap-index.xml` gönderildi
+- Yazı tipi siteye gömüldü, Lighthouse 99–100, Dependabot + PR derleme testi
+- Yazı planı: GitHub Issues #2–#9, `yazı fikri` etiketi (6 teknoloji, 2 İngilizce). Yazı yayınlanınca ilgili issue commit mesajında `Closes #N` ile kapatılır.
 
 **Bekleyen**
 - [ ] GoatCounter: Kullanıcı hesap açıp kod adını verecek → `SITE.goatcounter` alanına yaz, push et, canlıda `gc.zgo.at/count.js` etiketinin çıktığını doğrula
