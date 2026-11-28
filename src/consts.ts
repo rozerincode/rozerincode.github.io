@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'tr_TR',
   github: 'https://github.com/rozerincode',
   /** Google Search Console > HTML etiketi doğrulamasındaki content="..." değeri */
-  googleVerification: '',
+  googleVerification: 'SsAluNGSxSIzWoR0Pgb0ryb5OKwPBd4cCD4sibj5qIE',
   /** GoatCounter kod adı (ör. "rozerin" → rozerin.goatcounter.com). Boşsa sayaç yüklenmez. */
   goatcounter: '',
 };
