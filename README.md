@@ -69,3 +69,14 @@ draft: false # true ise yayınlanmaz
 ## Ziyaretçi Sayacı ve Search Console
 
 `src/consts.ts` içindeki `googleVerification` (Google Search Console HTML etiketi değeri) ve `goatcounter` (GoatCounter kod adı) alanları doldurulduğunda ilgili etiketler otomatik olarak sayfalara eklenir.
+
+## Kalite
+
+Lighthouse (Kasım 2026, mobil ve masaüstü; ana sayfa, yazı ve Hakkımda sayfaları):
+
+| Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
+| :---: | :---: | :---: | :---: |
+| 99–100 | 100 | 100 | 100 |
+
+- Yazı tipi (Poppins) siteyle birlikte sunulur; üçüncü taraf istek ve çerez yoktur.
+- Bağımlılıklar Dependabot ile haftalık güncellenir; her PR otomatik olarak derlenip tip kontrolünden geçer.

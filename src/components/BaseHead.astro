@@ -1,6 +1,21 @@
 ---
+// Poppins siteyle birlikte sunulur (Google'a istek gitmez). Türkçe için latin + latin-ext yeterli.
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-ext-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-ext-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-ext-600.css';
+import '@fontsource/poppins/latin-700.css';
+import '@fontsource/poppins/latin-ext-700.css';
 import '../styles/global.css';
 import { SITE } from '../consts';
+import latin400 from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import latin700 from '@fontsource/poppins/files/poppins-latin-700-normal.woff2?url';
+import latinExt400 from '@fontsource/poppins/files/poppins-latin-ext-400-normal.woff2?url';
+import latinExt700 from '@fontsource/poppins/files/poppins-latin-ext-700-normal.woff2?url';
+
+const preloadFonts = [latin400, latin700, latinExt400, latinExt700];
 
 interface Props {
   title?: string;
@@ -35,6 +50,7 @@ const ogImage = new URL(image, Astro.site);
   )
 }
 
+{preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('rss.xml', Astro.site)} />
 <link rel="sitemap" href="/sitemap-index.xml" />
@@ -53,10 +69,6 @@ const ogImage = new URL(image, Astro.site);
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <script is:inline>
   (() => {

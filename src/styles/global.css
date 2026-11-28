@@ -1,3 +1,13 @@
+/* Poppins yüklenene kadar ölçüleri Poppins'e eşitlenmiş yedek yazı tipi (sayfa kaymasını önler) */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial');
+  size-adjust: 112.16%;
+  ascent-override: 93.62%;
+  descent-override: 31.21%;
+  line-gap-override: 8.92%;
+}
+
 /* ==========================================================
    Tema değişkenleri — pembe palet (açık) + mürdüm (koyu)
    ========================================================== */
@@ -19,7 +29,7 @@
   --radius-sm: 10px;
   --container: 1080px;
   --prose: 68ch;
-  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Poppins', 'Poppins Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
   color-scheme: light;
 }

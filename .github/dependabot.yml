@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'bağımlılık'
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*']
+      diger:
+        patterns: ['*']
+        exclude-patterns: ['astro', '@astrojs/*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Europe/Istanbul
+    commit-message:
+      prefix: 'ci'
+    groups:
+      actions:
+        patterns: ['*']
