@@ -1,0 +1,131 @@
+:root {
+  --bg: #F7C6D3;
+  --ink: #6B1436;
+  --ink-soft: #A34D6C;
+  --accent: #D6336C;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+}
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  margin: 40px 0 10px;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.nav-brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+.hero {
+  padding: 20px 40px 60px;
+}
+
+.lede {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 500px;
+  margin-top: 10px;
+}
+.section {
+  padding: 20px 40px 60px;
+}
+
+.section h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: flex;
+  gap: 18px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 280px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.card h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 280px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 40px;
+  margin-top: 60px;
+  border-top: 1px solid rgba(107, 20, 54, 0.15);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.article {
+  padding: 0 40px 60px;
+  max-width: 640px;
+}
+
+.article p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.article h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  margin: 32px 0 12px;
+}
