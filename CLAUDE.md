@@ -106,7 +106,14 @@ Yazım kuralları:
 
 ## Durum ve sıradaki işler
 
-_Son güncelleme: 2026-11-28_
+_Son güncelleme: 2026-11-28 (oturum kapanışı, son commit `557c2f0`, Actions yeşil, açık PR yok)_
+
+### "Kaldığımız yerden devam edelim" denince
+
+1. `git pull` → `git status` temiz mi bak; `gh run list --limit 3` ve `gh pr list` ile yayın ve Dependabot durumunu kontrol et.
+2. Açık Dependabot PR'ı varsa: test yeşilse kullanıcıya birleştirmeyi öner, kırmızıysa nedenini teşhis et.
+3. Kullanıcıya aşağıdaki **Bekleyen** listesini kısaca hatırlat ve nereden başlamak istediğini sor. Varsayılan öneri: GoatCounter (kod adı geldiyse) → sonra Issues'tan bir yazı.
+4. Yeni yazıda düzen: agy taslak yazar (orkestra modu) → Claude doğruluk kontrolü → kullanıcı kendi deneyimini ekler → `Closes #N` ile commit.
 
 **Tamamlandı**
 - Statik HTML'den Astro'ya geçiş; yeni tasarım, koyu tema, mobil uyum
