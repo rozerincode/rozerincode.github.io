@@ -23,6 +23,17 @@ const ogImage = new URL(image, Astro.site);
 <meta name="author" content={SITE.author} />
 <link rel="canonical" href={canonical} />
 <meta name="generator" content={Astro.generator} />
+{SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
+{
+  SITE.goatcounter && (
+    <script
+      is:inline
+      async
+      data-goatcounter={`https://${SITE.goatcounter}.goatcounter.com/count`}
+      src="https://gc.zgo.at/count.js"
+    />
+  )
+}
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('rss.xml', Astro.site)} />

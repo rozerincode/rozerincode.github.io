@@ -26,7 +26,7 @@ Projeyi yerel ortamda çalıştırmak ve yayınlamak için aşağıdaki komutlar
 | `npm run dev` | Geliştirme sunucusunu `http://localhost:4321` adresinde başlatır. |
 | `npm run build` | Siteyi üretim için derler. |
 | `npm run preview` | Derlenen siteyi yerel ortamda önizler. |
-| `npm run deploy` | Siteyi derleyip `gh-pages` dalına yayınlar. |
+| `npm run check` | TypeScript ve Astro tip kontrolünü çalıştırır. |
 
 ## Klasör Yapısı
 
@@ -61,3 +61,11 @@ tags: [ornek, etiket]
 draft: false # true ise yayınlanmaz
 ---
 ```
+
+## Yayınlama
+
+`main` dalına yapılan her push, GitHub Actions (`.github/workflows/deploy.yml`) ile otomatik olarak derlenip GitHub Pages'e yayınlanır. Yazıları doğrudan GitHub web arayüzünden düzenleyip kaydetmek de yeterlidir. İlerlemeyi reponun **Actions** sekmesinden takip edebilirsiniz.
+
+## Ziyaretçi Sayacı ve Search Console
+
+`src/consts.ts` içindeki `googleVerification` (Google Search Console HTML etiketi değeri) ve `goatcounter` (GoatCounter kod adı) alanları doldurulduğunda ilgili etiketler otomatik olarak sayfalara eklenir.

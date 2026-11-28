@@ -6,6 +6,10 @@ export const SITE = {
   author: 'Rozerin Deveci',
   locale: 'tr_TR',
   github: 'https://github.com/rozerincode',
+  /** Google Search Console > HTML etiketi doğrulamasındaki content="..." değeri */
+  googleVerification: '',
+  /** GoatCounter kod adı (ör. "rozerin" → rozerin.goatcounter.com). Boşsa sayaç yüklenmez. */
+  goatcounter: '',
 };
 
 export const NAV = [

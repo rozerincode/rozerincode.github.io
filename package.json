@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && gh-pages -d dist --dotfiles -m \"Siteyi yayınla\""
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -16,7 +16,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "gh-pages": "^6.3.0",
     "typescript": "^6.0.3"
   }
 }
