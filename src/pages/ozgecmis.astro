@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CV, type CvKayit } from '../data/cv';
+import foto from '../assets/rozerin.jpg';
 import { SITE } from '../consts';
 
 const bolumler: { baslik: string; kayitlar: CvKayit[] }[] = [
@@ -17,6 +19,8 @@ const bolumler: { baslik: string; kayitlar: CvKayit[] }[] = [
 >
   <div class="container cv">
     <header class="cv-head">
+      <div class="cv-id">
+      <Image class="cv-photo" src={foto} alt="Rozerin Deveci" width={112} height={112} densities={[1, 2]} loading="eager" />
       <div>
         <span class="eyebrow">Özgeçmiş</span>
         <h1>{CV.ad}</h1>
@@ -27,6 +31,7 @@ const bolumler: { baslik: string; kayitlar: CvKayit[] }[] = [
           <li><a href={SITE.github} target="_blank" rel="noopener">GitHub</a></li>
           <li class="print-only">rozerincode.github.io</li>
         </ul>
+      </div>
       </div>
       <button class="btn btn-primary no-print" id="cv-print" type="button">PDF olarak kaydet</button>
     </header>
@@ -68,9 +73,15 @@ const bolumler: { baslik: string; kayitlar: CvKayit[] }[] = [
       <aside class="cv-side">
         <section class="cv-section">
           <h2>Eğitim</h2>
-          <p class="cv-strong">{CV.egitim.okul}</p>
-          <p class="cv-org">{CV.egitim.bolum}</p>
-          <span class="cv-date">{CV.egitim.tarih}</span>
+          {
+            CV.egitim.map((e) => (
+              <div class="edu">
+                <p class="cv-strong">{e.okul}</p>
+                <p class="cv-org">{e.bolum}</p>
+                <span class="cv-date">{e.tarih}</span>
+              </div>
+            ))
+          }
         </section>
 
         <section class="cv-section">
@@ -275,6 +286,28 @@ const bolumler: { baslik: string; kayitlar: CvKayit[] }[] = [
     font-weight: 600;
   }
 
+  .edu + .edu {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cv-photo {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--surface-soft);
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+  }
+
+  .cv-id {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+
   .skill-group + .skill-group {
     margin-top: 16px;
   }
@@ -337,6 +370,16 @@ const bolumler: { baslik: string; kayitlar: CvKayit[] }[] = [
       padding: 24px;
     }
 
+    .cv-id {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cv-photo {
+      width: 96px;
+      height: 96px;
+    }
+
     .cv-section {
       padding: 22px;
     }
@@ -357,6 +400,18 @@ const bolumler: { baslik: string; kayitlar: CvKayit[] }[] = [
 
     .cv-head .eyebrow {
       display: none;
+    }
+
+    .cv-photo {
+      width: 84px;
+      height: 84px;
+      border-width: 2px;
+      box-shadow: none;
+    }
+
+    .cv-id {
+      gap: 20px;
+      align-items: center;
     }
 
     .cv-summary {

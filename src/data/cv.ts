@@ -65,11 +65,10 @@ export const CV = {
     },
   ] satisfies CvKayit[],
 
-  egitim: {
-    okul: 'Siirt Üniversitesi',
-    bolum: 'Bilgisayar Mühendisliği (Lisans)',
-    tarih: '2024 – Devam ediyor',
-  },
+  egitim: [
+    { okul: 'Siirt Üniversitesi', bolum: 'Bilgisayar Mühendisliği (Lisans)', tarih: '2024 – Devam ediyor' },
+    { okul: 'Viranşehir Fen Lisesi', bolum: 'Şanlıurfa', tarih: 'Mezun' },
+  ],
 
   beceriler: [
     { grup: 'Programlama dilleri', liste: ['Python', 'C', 'C#', 'Dart', 'HTML & CSS'] },

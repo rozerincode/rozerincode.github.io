@@ -25,6 +25,11 @@
   --shadow-lg: 0 2px 4px rgba(107, 20, 54, 0.08), 0 16px 40px rgba(107, 20, 54, 0.14);
   --code-bg: #fdf4f7;
   --grid-line: rgba(107, 20, 54, 0.07);
+  --grid-major: rgba(107, 20, 54, 0.13);
+  --circuit: rgba(107, 20, 54, 0.2);
+  --circuit-node: rgba(214, 51, 108, 0.55);
+  --circuit-text: rgba(107, 20, 54, 0.32);
+  --glow: rgba(214, 51, 108, 0.22);
   /* Terminal penceresi (iki temada da koyu) */
   --term-bg: #4a0f28;
   --term-bar: #3a0b1f;
@@ -57,6 +62,11 @@
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.35);
   --code-bg: #2a1320;
   --grid-line: rgba(251, 227, 235, 0.05);
+  --grid-major: rgba(251, 227, 235, 0.09);
+  --circuit: rgba(255, 107, 154, 0.2);
+  --circuit-node: rgba(255, 107, 154, 0.6);
+  --circuit-text: rgba(251, 227, 235, 0.22);
+  --glow: rgba(255, 107, 154, 0.16);
   --term-bg: #1a0a12;
   --term-bar: #12070d;
   color-scheme: dark;
@@ -98,13 +108,27 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* kesişim noktaları + ana çizgiler (128px) + ince çizgiler (32px) */
   background-image:
+    radial-gradient(circle, var(--grid-major) 2px, transparent 2.5px),
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: center top;
-  -webkit-mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.35) 75%);
-  mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.35) 75%);
+  background-size:
+    128px 128px,
+    128px 128px,
+    128px 128px,
+    32px 32px,
+    32px 32px;
+  background-position:
+    calc(50% - 64px) -64px,
+    center top,
+    center top,
+    center top,
+    center top;
+  -webkit-mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.5) 80%);
+  mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.5) 80%);
 }
 
 main {
@@ -226,6 +250,13 @@ h3 {
 .section-head h2 {
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+.section-head h2::before {
+  content: '> ';
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--ink-soft);
 }
 
 .section-head p {
@@ -483,7 +514,8 @@ a.badge:hover {
 @media print {
   .site-header,
   .site-footer,
-  .skip-link {
+  .skip-link,
+  .backdrop {
     display: none !important;
   }
 

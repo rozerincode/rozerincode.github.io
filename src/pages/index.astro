@@ -99,7 +99,21 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
 
 <style>
   .hero {
+    position: relative;
     padding: 72px 0 48px;
+  }
+
+  /* terminalin arkasında hafif ışıma */
+  .hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: max(0px, calc(50% - 600px));
+    width: 560px;
+    height: 100%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    pointer-events: none;
   }
 
   .hero-inner {

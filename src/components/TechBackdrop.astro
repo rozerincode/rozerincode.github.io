@@ -1,0 +1,132 @@
+---
+// Sayfa kenarlarında devre kartı yolları ve soluk kod parçaları.
+// Tamamen dekoratif: ekran okuyuculardan gizli, tıklamayı engellemez.
+const kod = [
+  { t: 'git push', x: 'l', top: '18%' },
+  { t: 'def ogren():', x: 'r', top: '26%' },
+  { t: '</>', x: 'l', top: '44%' },
+  { t: '0101 1010', x: 'r', top: '52%' },
+  { t: '{ ...yeni }', x: 'l', top: '70%' },
+  { t: 'npm run build', x: 'r', top: '80%' },
+];
+---
+
+<div class="backdrop" aria-hidden="true">
+  {
+    ['sol', 'sag'].map((yon) => (
+      <div class={`devre devre-${yon}`}>
+      <svg viewBox="0 0 260 900" preserveAspectRatio="xMinYMin meet">
+        <g class="yol">
+          <path d="M0 120 H90 L130 160 V300" />
+          <path d="M0 200 H50 L80 230 H170" />
+          <path d="M60 0 V60 L100 100 H150" />
+          <path d="M0 420 H120 L160 380 H220" />
+          <path d="M0 470 H60 L90 500 V520" />
+          <path d="M0 560 H70 L110 600 V700 L140 730 H200" />
+          <path d="M0 820 H150 L190 780 V740" />
+        </g>
+        <g class="dugum">
+          <circle cx="130" cy="300" r="5" />
+          <circle cx="170" cy="230" r="5" />
+          <circle cx="150" cy="100" r="5" />
+          <circle cx="220" cy="380" r="5" />
+          <circle cx="90" cy="520" r="4" />
+          <circle cx="200" cy="730" r="5" />
+          <circle cx="190" cy="740" r="4" />
+        </g>
+        <g class="cip">
+          <rect x="150" y="440" width="56" height="40" rx="4" />
+          <path d="M160 440 v-8 M172 440 v-8 M184 440 v-8 M196 440 v-8 M160 480 v8 M172 480 v8 M184 480 v8 M196 480 v8" />
+        </g>
+      </svg>
+      </div>
+    ))
+  }
+  {
+    kod.map((k) => (
+      <span class={`kod kod-${k.x}`} style={`top:${k.top}`} data-t={k.t} />
+    ))
+  }
+</div>
+
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Devre, içerik sütununa taşmasın diye kenar boşluğu genişliğinde kırpılır */
+  .devre {
+    position: absolute;
+    top: 72px;
+    width: min(260px, calc((100vw - 1080px) / 2));
+    height: calc(100% - 72px);
+    overflow: hidden;
+  }
+
+  .devre svg {
+    width: 260px;
+    height: 100%;
+    max-width: none;
+  }
+
+  .devre-sol {
+    left: 0;
+  }
+
+  .devre-sag {
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  .yol path,
+  .cip path {
+    fill: none;
+    stroke: var(--circuit);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cip rect {
+    fill: none;
+    stroke: var(--circuit);
+    stroke-width: 2;
+  }
+
+  .dugum circle {
+    fill: var(--surface);
+    stroke: var(--circuit-node);
+    stroke-width: 2.5;
+  }
+
+  .kod {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--circuit-text);
+    white-space: nowrap;
+  }
+
+  .kod::before {
+    content: attr(data-t);
+  }
+
+  .kod-l {
+    left: 28px;
+  }
+
+  .kod-r {
+    right: 28px;
+  }
+
+  /* Kenar boşluğu yoksa (dar ekranlar) devre ve kod parçaları gizlenir, ızgara kalır */
+  @media (max-width: 1300px) {
+    .backdrop {
+      display: none;
+    }
+  }
+</style>
