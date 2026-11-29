@@ -109,13 +109,13 @@ Yazım kuralları:
 
 ## Durum ve sıradaki işler
 
-_Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş, fotoğraf, uydurma cümleler temizlendi; Bekleyen liste boş)_
+_Son güncelleme: 2026-11-29 (oturum kapanışı; Actions yeşil, açık PR yok, çalışma alanı temiz. Bugün: GoatCounter, Git yazısı, Özgeçmiş + PDF, fotoğraf, sade arka plan, gh-pages silindi, uydurma cümleler temizlendi)_
 
 ### "Kaldığımız yerden devam edelim" denince
 
 1. `git pull` → `git status` temiz mi bak; `gh run list --limit 3` ve `gh pr list` ile yayın ve Dependabot durumunu kontrol et.
 2. Açık Dependabot PR'ı varsa: test yeşilse kullanıcıya birleştirmeyi öner, kırmızıysa nedenini teşhis et.
-3. Kullanıcıya aşağıdaki **Bekleyen** listesini kısaca hatırlat ve nereden başlamak istediğini sor. Varsayılan öneri: Issues'tan sıradaki yazı.
+3. Kullanıcıya aşağıdaki **Bekleyen** listesini kısaca hatırlat ve nereden başlamak istediğini sor. Varsayılan öneri: önce son arka planı beğenip beğenmediğini sor (ince ayar gerekebilir), sonra Issues'tan sıradaki yazı.
 4. Yeni yazıda düzen: agy taslak yazar (orkestra modu) → Claude doğruluk kontrolü → kullanıcı kendi deneyimini ekler → `Closes #N` ile commit.
 
 **Tamamlandı**
@@ -136,6 +136,7 @@ _Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş, fotoğraf, uy
 **Bekleyen**
 - [ ] Lise mezuniyet yılı (kullanıcı verirse `src/data/cv.ts`)
 - [ ] Issues'taki 7 yazı fikri (#2–#4, #6–#9)
+- [ ] Kullanıcı yeni sade arka planı canlıda görüp onaylayacak (nokta yoğunluğu/ışıma ince ayarı istenebilir)
 
 **Sonraya bırakılanlar (15+ yazıdan sonra)**
 - Site içi arama (Pagefind), yorumlar (giscus), kendi alan adı
