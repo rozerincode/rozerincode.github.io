@@ -123,7 +123,7 @@ _Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş, fotoğraf, uy
 - 6 yazı: api-nedir, onbellek-cache, http-istek-yanit, used-to-would, make-do-farki, git-giris (kişisel kısım yok, kullanıcı isterse ekler)
 - Hakkımda ve Projeler sayfaları; kategori, etiket, RSS, sitemap, robots, 404, SEO/OG/JSON-LD
 - GitHub Actions ile otomatik yayın
-- Teknoloji görünümü: iki katmanlı ızgara + kesişim noktaları, `TechBackdrop.astro` (kenarlarda devre yolları ve soluk kod parçaları, ≤1300px gizli), ana sayfada terminal + ışıma, bölüm başlıklarında `>` (`--grid-*`, `--circuit-*`, `--term-*`, `--glow` değişkenleri)
+- Arka plan: sadece sayfa üstünde ince nokta deseni (`--dot`) + yumuşak ışıma (`--glow-a/b`), aşağı doğru kaybolur. Teknoloji hissi terminal ve mono detaylardan gelir. Devre çizgisi/kod parçası/kalın ızgara denendi, kullanıcı "profesyonel değil" dedi: geri getirme
 - Özgeçmiş sayfası `/ozgecmis/` (menüde), "PDF olarak kaydet" = window.print, baskı CSS'i tek A4 sayfa ve her zaman açık tema. Hakkımda CV'deki gerçek bilgilerle güncellendi, LinkedIn eklendi (`SITE.linkedin`)
 - Fotoğraf Hakkımda başlığında ve Özgeçmiş başlığında. Özgeçmiş'te eğitim: Siirt Üniversitesi + Viranşehir Fen Lisesi (Şanlıurfa; mezuniyet yılı bilinmiyor)
 - Hakkımda'da profil fotoğrafı: `src/assets/rozerin.jpg` (kare kırpım, EXIF'siz), `astro:assets` ile WebP 2–8 kB. Ham fotoğraflar `.gitignore`'da
