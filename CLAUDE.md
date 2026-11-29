@@ -28,7 +28,7 @@ Elle deploy komutu **yok**. Yayın tamamen GitHub Actions ile yapılıyor (aşa�
 - PR'larda aynı workflow sadece derleme testi yapar, yayın yapmaz.
 - Dependabot (`.github/dependabot.yml`): npm haftalık (pazartesi), Actions aylık. PR testi geçerse birleştirilebilir. Kırılırsa nedeni araştır: büyük sürüm uyumsuzluğunda `ignore` kuralı ekle ve PR'ı açıklamalı kapat.
   - Aktif ignore: `typescript` semver-major (`@astrojs/check` 0.9.x sadece ^5 || ^6 destekliyor). Destek gelince kaldır.
-- Pages ayarı: `build_type = workflow`. Eski `gh-pages` dalı repoda duruyor ama **kullanılmıyor**, silinebilir.
+- Pages ayarı: `build_type = workflow`. Eski `gh-pages` dalı 2026-11-29'da silindi; repoda sadece `main` var.
 - Push'tan sonra doğrulama: `gh run watch <id> --exit-status`, ardından canlı adresi `curl` ile kontrol et.
 - gh CLI token kapsamları: `repo`, `workflow`, `gist`, `read:org`.
 
@@ -133,7 +133,6 @@ _Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş sayfası, Hakk
 
 **Bekleyen**
 - [ ] Kullanıcı yazıları ve Hakkımda metnini kendi sesine göre düzenleyecek (agy'nin uydurduğu kişisel anı cümleleri var)
-- [ ] Repodaki kullanılmayan `gh-pages` dalı silinecek (kullanıcı onayıyla)
 
 **Sonraya bırakılanlar (15+ yazıdan sonra)**
 - Site içi arama (Pagefind), yorumlar (giscus), kendi alan adı
