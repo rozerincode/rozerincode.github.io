@@ -3,10 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../consts';
 
 const ilgiAlanlari = [
-  { baslik: 'Yazılım', metin: 'Web, mobil (Flutter) ve masaüstü (C#) tarafında küçük ama gerçek projeler geliştiriyorum.' },
-  { baslik: 'Yapay zeka', metin: 'Görüntü işleme ve Python ile yapay zekanın gerçek sistemlerde nasıl kullanıldığını öğreniyorum.' },
-  { baslik: 'Endüstriyel otomasyon', metin: 'Arduino, sensörler ve PLC ile yazılımın fiziksel dünyaya dokunduğu noktayı keşfediyorum.' },
+  { baslik: 'Yapay zeka', metin: 'Derin öğrenme, açıklanabilir yapay zeka ve sağlık alanındaki uygulamaları üzerine çalışıyorum.' },
+  { baslik: 'Yazılım', metin: 'Python, C# ve Flutter ile web, mobil ve masaüstü tarafında projeler geliştiriyorum.' },
+  { baslik: 'Sistem ve ağ', metin: 'Linux, Windows Server ve Azure ile sistemlerin arka planda nasıl çalıştığını öğreniyorum.' },
   { baslik: 'İngilizce', metin: 'Teknik kaynakları rahat okumak için İngilizcemi geliştiriyor, öğrendiklerimi not ediyorum.' },
+];
+
+const oneCikanlar = [
+  'TÜBİTAK 2209-A destekli bir derin öğrenme projesinde proje yürütücüsüyüm.',
+  "TEKNOFEST 2026 Sağlıkta Yapay Zeka Yarışması'na katıldım.",
+  "Mayasoft'ta sistem ve ağ yönetimi stajı yaptım.",
+  "Gençlik ve Spor Bakanlığı'nda gönüllü yapay zeka eğitmeniyim.",
 ];
 ---
 
@@ -19,15 +26,21 @@ const ilgiAlanlari = [
   <div class="container about">
     <div class="about-main prose">
       <p>
-        Merhaba! Ben <strong>Rozerin Deveci</strong>, bilgisayar mühendisliği öğrencisiyim. Yazılımın ekranda kalmayıp
-        gerçek dünyaya dokunduğu yerler ilgimi çekiyor: bir sensörden gelen veri, bir makineyi yöneten kod ya da bir
-        görüntüden anlam çıkaran bir model.
+        Merhaba! Ben <strong>Rozerin Deveci</strong>, bilgisayar mühendisliği üçüncü sınıf öğrencisiyim. En çok
+        yapay zeka ve makine öğrenmesiyle ilgileniyorum; özellikle derin öğrenmenin sağlık alanında nasıl
+        kullanılabileceğini ve bir modelin verdiği kararın nasıl açıklanabileceğini merak ediyorum.
       </p>
       <p>
         Bu blogu, öğrendiklerimi kalıcı hale getirmek için tutuyorum. Bir konuyu gerçekten anladığımı, onu sade bir
         dille yazabildiğimde fark ediyorum. Yazdıklarım iki ana başlık altında toplanıyor:{" "}
         <a href="/kategori/teknoloji/">teknoloji kavramları</a> ve <a href="/kategori/ingilizce/">İngilizce öğrenme notları</a>.
       </p>
+
+      <h2>Öne çıkanlar</h2>
+      <ul>
+        {oneCikanlar.map((m) => <li>{m}</li>)}
+      </ul>
+      <p>Ayrıntılar için <a href="/ozgecmis/">özgeçmişime</a> göz atabilirsin.</p>
 
       <h2>Bu blogda neler bulacaksın?</h2>
       <ul>
@@ -38,13 +51,14 @@ const ilgiAlanlari = [
 
       <h2>Hedefim</h2>
       <p>
-        Yazılım, yapay zeka ve otomasyon tarafında kendimi geliştirip, staj ve ilk iş deneyimlerime donanımlı bir şekilde
-        hazırlanmak. Bu yolda öğrendiğim her şeyi burada paylaşmaya devam edeceğim.
+        Yapay zeka ve makine öğrenmesi alanında kariyer yapmak; bu yolda öğrendiklerimi hem burada paylaşmak hem de
+        gönüllü eğitimlerle başkalarına aktarmak.
       </p>
 
       <h2>İletişim</h2>
       <p>
         Bir yazıyla ilgili sorun, önerin ya da bir hatayı fark ettiysen bana
+        <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a> ya da
         <a href={SITE.github} target="_blank" rel="noopener">GitHub</a> üzerinden ulaşabilirsin.
       </p>
     </div>
@@ -62,7 +76,11 @@ const ilgiAlanlari = [
           ))
         }
       </ul>
-      <a class="btn btn-primary" href={SITE.github} target="_blank" rel="noopener">GitHub profilim</a>
+      <div class="side-actions">
+        <a class="btn btn-primary" href="/ozgecmis/">Özgeçmişimi gör</a>
+        <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+      </div>
     </aside>
   </div>
 </BaseLayout>
@@ -123,6 +141,17 @@ const ilgiAlanlari = [
   .about-side li span {
     color: var(--ink-soft);
     font-size: 0.875rem;
+  }
+
+  .side-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .side-actions .btn-primary {
+    width: 100%;
+    justify-content: center;
   }
 
   @media (max-width: 880px) {

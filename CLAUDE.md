@@ -41,10 +41,11 @@ src/
   consts.ts               # SITE bilgileri, NAV menüsü, CATEGORIES, doğrulama/sayaç anahtarları
   utils.ts                # getPosts, readingTime, slugify (Türkçe karakter dönüşümlü), formatDate, getAllTags
   data/projeler.ts        # Projeler sayfasının verisi
+  data/cv.ts              # Özgeçmiş verisi (/ozgecmis/ sayfası; telefon/e-posta yok)
   components/             # BaseHead (SEO/OG/tema betiği), Header, Footer, PostCard
   layouts/                # BaseLayout, PostLayout (içindekiler, etiketler, önceki/sonraki, JSON-LD)
   pages/                  # index, yazilar/, yazilar/[...slug], kategori/[kategori], etiketler/, hakkimda,
-                          # projeler, 404, rss.xml.ts, robots.txt.ts
+                          # projeler, ozgecmis (yazdır → tek sayfa PDF), 404, rss.xml.ts, robots.txt.ts
   styles/global.css       # Tema değişkenleri + .prose (Markdown) stilleri
 public/                   # favicon.svg, og-default.png (1200x630), .nojekyll
 ```
@@ -86,7 +87,9 @@ Yazım kuralları:
 ## Gizlilik ve git kuralları
 
 - Commit kimliği **repo-yerel**: `Rozerin` / GitHub noreply adresi. Global git ayarına dokunma.
-- Kullanıcının okul adı ve e-posta adresi sitede, commit'lerde ve bu dosyada **yer almaz**.
+- Kullanıcının **telefonu ve e-posta adresi** sitede, commit'lerde ve bu dosyada **yer almaz** (kullanıcı kararı; iletişim LinkedIn + GitHub).
+- Okul adı **sadece** `/ozgecmis/` sayfasında görünür (kullanıcı onayı, 2026-11-29); blogun geri kalanına ve commit'lere yazılmaz.
+- Kullanıcının kendi CV dosyası `rozerindeveciCV.html` proje kökünde durur ama `.gitignore`'da (telefon içerir). Asla commit etme; CV güncellemeleri `src/data/cv.ts` üzerinden yapılır.
 - `PlaySmart` reposu private: Projeler sayfasında linksiz anılıyor. Kod linki eklenmez.
 - Commit mesajları Türkçe, sonunda `Co-Authored-By` satırı bulunur.
 - Uzak dal silme gibi geri alınamaz işlemler için kullanıcıdan onay al.
@@ -106,7 +109,7 @@ Yazım kuralları:
 
 ## Durum ve sıradaki işler
 
-_Son güncelleme: 2026-11-29 (GoatCounter canlıda, Git yazısı yayında)_
+_Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş sayfası, Hakkımda CV'ye göre güncellendi)_
 
 ### "Kaldığımız yerden devam edelim" denince
 
@@ -120,6 +123,8 @@ _Son güncelleme: 2026-11-29 (GoatCounter canlıda, Git yazısı yayında)_
 - 6 yazı: api-nedir, onbellek-cache, http-istek-yanit, used-to-would, make-do-farki, git-giris (kişisel kısım yok, kullanıcı isterse ekler)
 - Hakkımda ve Projeler sayfaları; kategori, etiket, RSS, sitemap, robots, 404, SEO/OG/JSON-LD
 - GitHub Actions ile otomatik yayın
+- Teknoloji görünümü: ızgara arka plan, ana sayfada terminal penceresi, mono detaylar (`--grid-line`, `--term-*` değişkenleri)
+- Özgeçmiş sayfası `/ozgecmis/` (menüde), "PDF olarak kaydet" = window.print, baskı CSS'i tek A4 sayfa ve her zaman açık tema. Hakkımda CV'deki gerçek bilgilerle güncellendi, LinkedIn eklendi (`SITE.linkedin`)
 - GoatCounter: kod adı `rozerincode`, panel rozerincode.goatcounter.com, canlıda sayım doğrulandı
 - Google Search Console: sahiplik doğrulandı (`SITE.googleVerification`), `sitemap-index.xml` gönderildi
 - Yazı tipi siteye gömüldü, Lighthouse 99–100, Dependabot + PR derleme testi
@@ -127,7 +132,7 @@ _Son güncelleme: 2026-11-29 (GoatCounter canlıda, Git yazısı yayında)_
 
 **Bekleyen**
 - [ ] Kullanıcı yazıları ve Hakkımda metnini kendi sesine göre düzenleyecek (agy'nin uydurduğu kişisel anı cümleleri var)
-- [ ] Hakkımda'ya fotoğraf ve LinkedIn/e-posta (kullanıcı verirse)
+- [ ] Hakkımda'ya (ve istenirse Özgeçmiş'e) fotoğraf: kullanıcı dosyayı verecek → `astro:assets` ile optimize et, `.avatar` 'R' kutusunun yerine
 - [ ] Repodaki kullanılmayan `gh-pages` dalı silinecek (kullanıcı onayıyla)
 
 **Sonraya bırakılanlar (15+ yazıdan sonra)**

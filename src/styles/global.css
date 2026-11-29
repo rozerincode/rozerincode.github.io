@@ -41,6 +41,8 @@
   color-scheme: light;
 }
 
+/* Koyu tema sadece ekranda; yazdırma/PDF her zaman açık temayla çıkar */
+@media screen {
 :root[data-theme='dark'] {
   --bg: #24101a;
   --bg-soft: #2e1422;
@@ -58,6 +60,7 @@
   --term-bg: #1a0a12;
   --term-bar: #12070d;
   color-scheme: dark;
+}
 }
 
 /* ==========================================================
@@ -418,9 +421,11 @@ a.badge:hover {
   background-color: var(--code-bg) !important;
 }
 
-:root[data-theme='dark'] .prose pre,
-:root[data-theme='dark'] .prose pre span {
-  color: var(--shiki-dark) !important;
+@media screen {
+  :root[data-theme='dark'] .prose pre,
+  :root[data-theme='dark'] .prose pre span {
+    color: var(--shiki-dark) !important;
+  }
 }
 
 .prose table {
@@ -472,6 +477,26 @@ a.badge:hover {
 
   .prose {
     font-size: 1rem;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: var(--surface);
+  }
+
+  body::before {
+    display: none;
+  }
+
+  @page {
+    margin: 14mm;
   }
 }
 

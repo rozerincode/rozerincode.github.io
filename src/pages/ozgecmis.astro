@@ -1,0 +1,427 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CV, type CvKayit } from '../data/cv';
+import { SITE } from '../consts';
+
+const bolumler: { baslik: string; kayitlar: CvKayit[] }[] = [
+  { baslik: 'Araştırma', kayitlar: CV.arastirma },
+  { baslik: 'Deneyim', kayitlar: CV.deneyim },
+  { baslik: 'Yarışmalar', kayitlar: CV.yarismalar },
+  { baslik: 'Projeler', kayitlar: CV.projeler },
+];
+---
+
+<BaseLayout
+  title="Özgeçmiş"
+  description="Rozerin Deveci'nin özgeçmişi: yapay zeka araştırması, staj deneyimi, yarışmalar, projeler ve beceriler."
+>
+  <div class="container cv">
+    <header class="cv-head">
+      <div>
+        <span class="eyebrow">Özgeçmiş</span>
+        <h1>{CV.ad}</h1>
+        <p class="cv-title">{CV.unvan}</p>
+        <p class="cv-summary">{CV.ozet}</p>
+        <ul class="cv-links">
+          <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href={SITE.github} target="_blank" rel="noopener">GitHub</a></li>
+          <li class="print-only">rozerincode.github.io</li>
+        </ul>
+      </div>
+      <button class="btn btn-primary no-print" id="cv-print" type="button">PDF olarak kaydet</button>
+    </header>
+
+    <div class="cv-grid">
+      <div class="cv-main">
+        {
+          bolumler.map((b) => (
+            <section class="cv-section">
+              <h2>{b.baslik}</h2>
+              {b.kayitlar.map((k) => (
+                <article class="cv-item">
+                  <div class="cv-item-head">
+                    <h3>{k.link ? <a href={k.link} target="_blank" rel="noopener">{k.baslik}</a> : k.baslik}</h3>
+                    {k.tarih && <span class="cv-date">{k.tarih}</span>}
+                  </div>
+                  {(k.kurum || k.etiket) && (
+                    <p class="cv-org">
+                      {k.kurum}
+                      {k.kurum && k.etiket && ' · '}
+                      {k.etiket}
+                    </p>
+                  )}
+                  {k.aciklama && <p>{k.aciklama}</p>}
+                  {k.maddeler && (
+                    <ul>
+                      {k.maddeler.map((m) => (
+                        <li>{m}</li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+
+      <aside class="cv-side">
+        <section class="cv-section">
+          <h2>Eğitim</h2>
+          <p class="cv-strong">{CV.egitim.okul}</p>
+          <p class="cv-org">{CV.egitim.bolum}</p>
+          <span class="cv-date">{CV.egitim.tarih}</span>
+        </section>
+
+        <section class="cv-section">
+          <h2>Beceriler</h2>
+          {
+            CV.beceriler.map((g) => (
+              <div class="skill-group">
+                <h3>{g.grup}</h3>
+                <ul class="tag-list">
+                  {g.liste.map((s) => (
+                    <li class="badge">{s}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h2>Diller</h2>
+          <dl class="cv-dl">
+            {
+              CV.diller.map((d) => (
+                <div>
+                  <dt>{d.dil}</dt>
+                  <dd>{d.seviye}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <section class="cv-section">
+          <h2>Topluluklar ve gönüllülük</h2>
+          <ul class="cv-plain">
+            {
+              CV.topluluklar.map((t) => (
+                <li>
+                  <span class="cv-strong">{t.ad}</span>
+                  <span class="cv-org">{t.rol}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('cv-print')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cv {
+    padding-block: 48px 64px;
+  }
+
+  .cv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .cv-head h1 {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-weight: 700;
+  }
+
+  .cv-title {
+    margin: 4px 0 0;
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+
+  .cv-summary {
+    max-width: 62ch;
+    margin: 16px 0 0;
+  }
+
+  .cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    font-weight: 600;
+  }
+
+  .cv-links a {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .cv-head .btn {
+    flex-shrink: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .cv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+    margin-top: 24px;
+    align-items: start;
+  }
+
+  .cv-main,
+  .cv-side {
+    display: grid;
+    gap: 24px;
+  }
+
+  .cv-section {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .cv-section > h2 {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .cv-item + .cv-item {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cv-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    flex-wrap: wrap;
+  }
+
+  .cv-item h3 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .cv-item h3 a {
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .cv-item p,
+  .cv-item ul {
+    margin: 8px 0 0;
+    font-size: 0.9375rem;
+  }
+
+  .cv-item ul {
+    padding-left: 1.2em;
+  }
+
+  .cv-item li::marker {
+    color: var(--accent);
+  }
+
+  .cv-org {
+    margin: 4px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .cv-date {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .cv-side .cv-date {
+    margin-top: 6px;
+  }
+
+  .cv-strong {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .skill-group + .skill-group {
+    margin-top: 16px;
+  }
+
+  .skill-group h3 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .cv-dl {
+    margin: 0;
+  }
+
+  .cv-dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .cv-dl dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .cv-plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .cv-plain li {
+    display: grid;
+  }
+
+  .cv-plain .cv-org {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  @media (max-width: 880px) {
+    .cv-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cv {
+      padding-block: 28px 48px;
+    }
+
+    .cv-head {
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .cv-section {
+      padding: 22px;
+    }
+  }
+
+  /* Yazdırma / PDF: tek sayfa düzenine yakın, sade */
+  @media print {
+    :global(html),
+    :global(body) {
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .cv {
+      padding: 0;
+      max-width: none;
+    }
+
+    .cv-head .eyebrow {
+      display: none;
+    }
+
+    .cv-summary {
+      max-width: none;
+      margin-top: 10px;
+    }
+
+    .cv-links {
+      margin-top: 10px;
+    }
+
+    .cv-section > h2 {
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      break-after: avoid;
+    }
+
+    .cv-item + .cv-item {
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+
+    .skill-group + .skill-group {
+      margin-top: 10px;
+    }
+
+    .tag-list {
+      gap: 5px;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+
+    .print-only {
+      display: list-item;
+    }
+
+    .cv-head,
+    .cv-section {
+      box-shadow: none;
+      border: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .cv-grid {
+      grid-template-columns: minmax(0, 1fr) 34%;
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .cv-main,
+    .cv-side {
+      gap: 18px;
+    }
+
+    .cv-item {
+      break-inside: avoid;
+    }
+
+    .cv-links a::after {
+      content: ' (' attr(href) ')';
+      font-weight: 400;
+      font-size: 0.8em;
+    }
+  }
+</style>

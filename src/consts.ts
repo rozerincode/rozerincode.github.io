@@ -6,6 +6,7 @@ export const SITE = {
   author: 'Rozerin Deveci',
   locale: 'tr_TR',
   github: 'https://github.com/rozerincode',
+  linkedin: 'https://www.linkedin.com/in/rozerin-deveci',
   /** Google Search Console > HTML etiketi doğrulamasındaki content="..." değeri */
   googleVerification: 'SsAluNGSxSIzWoR0Pgb0ryb5OKwPBd4cCD4sibj5qIE',
   /** GoatCounter kod adı (ör. "rozerin" → rozerin.goatcounter.com). Boşsa sayaç yüklenmez. */
@@ -17,6 +18,7 @@ export const NAV = [
   { href: '/yazilar/', label: 'Yazılar' },
   { href: '/projeler/', label: 'Projeler' },
   { href: '/hakkimda/', label: 'Hakkımda' },
+  { href: '/ozgecmis/', label: 'Özgeçmiş' },
 ];
 
 export const CATEGORIES = {

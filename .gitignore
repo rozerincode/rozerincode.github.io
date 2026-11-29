@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# Kişisel bilgi içeren yerel dosyalar (telefon vb.) — repoya girmez
+rozerindeveciCV.html
