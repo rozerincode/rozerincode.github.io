@@ -106,18 +106,18 @@ Yazım kuralları:
 
 ## Durum ve sıradaki işler
 
-_Son güncelleme: 2026-11-29 (GoatCounter canlıda, Git yazısı taslakta)_
+_Son güncelleme: 2026-11-29 (GoatCounter canlıda, Git yazısı yayında)_
 
 ### "Kaldığımız yerden devam edelim" denince
 
 1. `git pull` → `git status` temiz mi bak; `gh run list --limit 3` ve `gh pr list` ile yayın ve Dependabot durumunu kontrol et.
 2. Açık Dependabot PR'ı varsa: test yeşilse kullanıcıya birleştirmeyi öner, kırmızıysa nedenini teşhis et.
-3. Kullanıcıya aşağıdaki **Bekleyen** listesini kısaca hatırlat ve nereden başlamak istediğini sor. Varsayılan öneri: yarım kalan Git yazısını (#5) bitirmek.
+3. Kullanıcıya aşağıdaki **Bekleyen** listesini kısaca hatırlat ve nereden başlamak istediğini sor. Varsayılan öneri: Issues'tan sıradaki yazı.
 4. Yeni yazıda düzen: agy taslak yazar (orkestra modu) → Claude doğruluk kontrolü → kullanıcı kendi deneyimini ekler → `Closes #N` ile commit.
 
 **Tamamlandı**
 - Statik HTML'den Astro'ya geçiş; yeni tasarım, koyu tema, mobil uyum
-- 5 yazı: api-nedir, onbellek-cache, http-istek-yanit, used-to-would, make-do-farki
+- 6 yazı: api-nedir, onbellek-cache, http-istek-yanit, used-to-would, make-do-farki, git-giris (kişisel kısım yok, kullanıcı isterse ekler)
 - Hakkımda ve Projeler sayfaları; kategori, etiket, RSS, sitemap, robots, 404, SEO/OG/JSON-LD
 - GitHub Actions ile otomatik yayın
 - GoatCounter: kod adı `rozerincode`, panel rozerincode.goatcounter.com, canlıda sayım doğrulandı
@@ -126,7 +126,6 @@ _Son güncelleme: 2026-11-29 (GoatCounter canlıda, Git yazısı taslakta)_
 - Yazı planı: GitHub Issues #2–#9, `yazı fikri` etiketi (6 teknoloji, 2 İngilizce). Yazı yayınlanınca ilgili issue commit mesajında `Closes #N` ile kapatılır.
 
 **Bekleyen**
-- [ ] Git yazısı (#5): `src/content/yazilar/git-giris.md` taslak (`draft: true`, henüz commit edilmedi). İki `<!-- ROZERİN: ... -->` yerine kullanıcının deneyimi eklenecek → `draft: false` → `Closes #5`
 - [ ] Kullanıcı yazıları ve Hakkımda metnini kendi sesine göre düzenleyecek (agy'nin uydurduğu kişisel anı cümleleri var)
 - [ ] Hakkımda'ya fotoğraf ve LinkedIn/e-posta (kullanıcı verirse)
 - [ ] Repodaki kullanılmayan `gh-pages` dalı silinecek (kullanıcı onayıyla)
