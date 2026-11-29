@@ -125,6 +125,7 @@ _Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş sayfası, Hakk
 - GitHub Actions ile otomatik yayın
 - Teknoloji görünümü: ızgara arka plan, ana sayfada terminal penceresi, mono detaylar (`--grid-line`, `--term-*` değişkenleri)
 - Özgeçmiş sayfası `/ozgecmis/` (menüde), "PDF olarak kaydet" = window.print, baskı CSS'i tek A4 sayfa ve her zaman açık tema. Hakkımda CV'deki gerçek bilgilerle güncellendi, LinkedIn eklendi (`SITE.linkedin`)
+- Hakkımda'da profil fotoğrafı: `src/assets/rozerin.jpg` (kare kırpım, EXIF'siz), `astro:assets` ile WebP 2–8 kB. Ham fotoğraflar `.gitignore`'da
 - GoatCounter: kod adı `rozerincode`, panel rozerincode.goatcounter.com, canlıda sayım doğrulandı
 - Google Search Console: sahiplik doğrulandı (`SITE.googleVerification`), `sitemap-index.xml` gönderildi
 - Yazı tipi siteye gömüldü, Lighthouse 99–100, Dependabot + PR derleme testi
@@ -132,7 +133,6 @@ _Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş sayfası, Hakk
 
 **Bekleyen**
 - [ ] Kullanıcı yazıları ve Hakkımda metnini kendi sesine göre düzenleyecek (agy'nin uydurduğu kişisel anı cümleleri var)
-- [ ] Hakkımda'ya (ve istenirse Özgeçmiş'e) fotoğraf: kullanıcı dosyayı verecek → `astro:assets` ile optimize et, `.avatar` 'R' kutusunun yerine
 - [ ] Repodaki kullanılmayan `gh-pages` dalı silinecek (kullanıcı onayıyla)
 
 **Sonraya bırakılanlar (15+ yazıdan sonra)**
