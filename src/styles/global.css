@@ -24,6 +24,13 @@
   --shadow: 0 1px 2px rgba(107, 20, 54, 0.06), 0 8px 24px rgba(107, 20, 54, 0.08);
   --shadow-lg: 0 2px 4px rgba(107, 20, 54, 0.08), 0 16px 40px rgba(107, 20, 54, 0.14);
   --code-bg: #fdf4f7;
+  --grid-line: rgba(107, 20, 54, 0.07);
+  /* Terminal penceresi (iki temada da koyu) */
+  --term-bg: #4a0f28;
+  --term-bar: #3a0b1f;
+  --term-ink: #fbe3eb;
+  --term-dim: #e2a8bd;
+  --term-accent: #ff8fb3;
 
   --radius: 16px;
   --radius-sm: 10px;
@@ -47,6 +54,9 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.35);
   --code-bg: #2a1320;
+  --grid-line: rgba(251, 227, 235, 0.05);
+  --term-bg: #1a0a12;
+  --term-bar: #12070d;
   color-scheme: dark;
 }
 
@@ -76,6 +86,22 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Mühendislik kâğıdı ızgarası: sabit, aşağı doğru soluklaşır */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.35) 75%);
+  mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.35) 75%);
 }
 
 main {
@@ -169,12 +195,16 @@ h3 {
 
 .eyebrow {
   display: inline-block;
+  font-family: var(--mono);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--ink-soft);
   margin-bottom: 10px;
+}
+
+.eyebrow::before {
+  content: '// ';
 }
 
 .section {
@@ -253,6 +283,7 @@ h3 {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
+  font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 600;
   background: var(--surface-soft);
