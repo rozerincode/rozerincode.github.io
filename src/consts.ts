@@ -9,7 +9,7 @@ export const SITE = {
   /** Google Search Console > HTML etiketi doğrulamasındaki content="..." değeri */
   googleVerification: 'SsAluNGSxSIzWoR0Pgb0ryb5OKwPBd4cCD4sibj5qIE',
   /** GoatCounter kod adı (ör. "rozerin" → rozerin.goatcounter.com). Boşsa sayaç yüklenmez. */
-  goatcounter: '',
+  goatcounter: 'rozerincode',
 };
 
 export const NAV = [
