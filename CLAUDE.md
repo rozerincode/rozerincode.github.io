@@ -109,7 +109,7 @@ Yazım kuralları:
 
 ## Durum ve sıradaki işler
 
-_Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş sayfası, Hakkımda CV'ye göre güncellendi)_
+_Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş, fotoğraf, uydurma cümleler temizlendi; Bekleyen liste boş)_
 
 ### "Kaldığımız yerden devam edelim" denince
 
@@ -127,13 +127,15 @@ _Son güncelleme: 2026-11-29 (teknoloji görünümü, Özgeçmiş sayfası, Hakk
 - Özgeçmiş sayfası `/ozgecmis/` (menüde), "PDF olarak kaydet" = window.print, baskı CSS'i tek A4 sayfa ve her zaman açık tema. Hakkımda CV'deki gerçek bilgilerle güncellendi, LinkedIn eklendi (`SITE.linkedin`)
 - Fotoğraf Hakkımda başlığında ve Özgeçmiş başlığında. Özgeçmiş'te eğitim: Siirt Üniversitesi + Viranşehir Fen Lisesi (Şanlıurfa; mezuniyet yılı bilinmiyor)
 - Hakkımda'da profil fotoğrafı: `src/assets/rozerin.jpg` (kare kırpım, EXIF'siz), `astro:assets` ile WebP 2–8 kB. Ham fotoğraflar `.gitignore`'da
+- Uydurma kişisel anı cümleleri temizlendi (5 cümle; http, used-to-would, make-do). Yeni yazılarda kişisel anı uydurulmaz, kullanıcı kendisi ekler
 - GoatCounter: kod adı `rozerincode`, panel rozerincode.goatcounter.com, canlıda sayım doğrulandı
 - Google Search Console: sahiplik doğrulandı (`SITE.googleVerification`), `sitemap-index.xml` gönderildi
 - Yazı tipi siteye gömüldü, Lighthouse 99–100, Dependabot + PR derleme testi
 - Yazı planı: GitHub Issues #2–#9, `yazı fikri` etiketi (6 teknoloji, 2 İngilizce). Yazı yayınlanınca ilgili issue commit mesajında `Closes #N` ile kapatılır.
 
 **Bekleyen**
-- [ ] Kullanıcı yazıları ve Hakkımda metnini kendi sesine göre düzenleyecek (agy'nin uydurduğu kişisel anı cümleleri var)
+- [ ] Lise mezuniyet yılı (kullanıcı verirse `src/data/cv.ts`)
+- [ ] Issues'taki 7 yazı fikri (#2–#4, #6–#9)
 
 **Sonraya bırakılanlar (15+ yazıdan sonra)**
 - Site içi arama (Pagefind), yorumlar (giscus), kendi alan adı

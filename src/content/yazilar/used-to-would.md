@@ -9,7 +9,7 @@ tags:
   - zamanlar
 ---
 
-Bilgisayar mühendisliği okurken teknik dokümanlar okumak veya eğitim videoları izlemek için İngilizceye sık sık ihtiyaç duyuyoruz. Dil öğrenirken beni en çok düşündüren konulardan biri, geçmişte yaptığımız ama artık bıraktığımız alışkanlıkları anlatmak olmuştu. Türkçe konuşurken "eskiden yapardım" deyip geçiyoruz; ancak İngilizcede karşımıza iki yapı çıkıyor: **used to** ve **would**. İlk bakışta ikisi de aynı işi yapıyor gibi görünse de aralarında çok net bir sınır var. Gelin bu farkı karmaşık terimlere boğulmadan öğrenelim.
+Bilgisayar mühendisliği okurken teknik dokümanlar okumak veya eğitim videoları izlemek için İngilizceye sık sık ihtiyaç duyuyoruz. Dil öğrenirken sık karıştırılan konulardan biri, geçmişte yaptığımız ama artık bıraktığımız alışkanlıkları anlatmaktır. Türkçe konuşurken "eskiden yapardım" deyip geçiyoruz; ancak İngilizcede karşımıza iki yapı çıkıyor: **used to** ve **would**. İlk bakışta ikisi de aynı işi yapıyor gibi görünse de aralarında çok net bir sınır var. Gelin bu farkı karmaşık terimlere boğulmadan öğrenelim.
 
 ## Temel Mantık ve Günlük Hayattan Bir Benzetme
 
@@ -64,7 +64,7 @@ Yani cümlenin başında `am/is/are` veya `get` varsa, artık geçmişte kalmı�
 
 ## Sık Yapılan Hatalar
 
-Öğrenme sürecinde benim de zaman zaman düştüğüm hataları aşağıdaki tabloda özetledim:
+Öğrenme sürecinde sık yapılan hataları aşağıdaki tabloda özetledim:
 
 | Yanlış Kullanım | Doğru Kullanım | Nedeni |
 | :--- | :--- | :--- |

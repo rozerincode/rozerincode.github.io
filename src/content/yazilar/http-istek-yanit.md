@@ -6,7 +6,7 @@ category: teknoloji
 tags: ["internet", "tarayıcı", "http", "dns"]
 ---
 
-Tarayıcının adres çubuğuna bir site adı yazıp Enter tuşuna bastığımızda sayfa genellikle bir saniyeden kısa sürede önümüze gelir. Bir bilgisayar mühendisliği öğrencisi olarak web geliştirme derslerine ilk başladığımda, bu hızın arkasında tek bir sihirli adım olduğunu sanırdım. Oysa o kısacık anda bilgisayarımız ile dünyanın öbür ucundaki bir sunucu arasında oldukça düzenli bir iletişim trafiği yaşanır. Gelin, bu süreci karmaşık terimlere boğulmadan adım adım inceleyelim.
+Tarayıcının adres çubuğuna bir site adı yazıp Enter tuşuna bastığımızda sayfa genellikle bir saniyeden kısa sürede önümüze gelir. Bu hız, arkada tek bir sihirli adım varmış gibi hissettirebilir. Oysa o kısacık anda bilgisayarımız ile dünyanın öbür ucundaki bir sunucu arasında oldukça düzenli bir iletişim trafiği yaşanır. Gelin, bu süreci karmaşık terimlere boğulmadan adım adım inceleyelim.
 
 ## Adresi Bulmak: DNS Ne İşe Yarar?
 

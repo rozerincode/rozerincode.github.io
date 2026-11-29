@@ -6,7 +6,7 @@ category: ingilizce
 tags: ["ingilizce", "dilbilgisi", "kelimeler"]
 ---
 
-Türkçede hem yemek yapmak hem de ödev yapmak derken aynı fiili, yani "yapmak" fiilini kullanıyoruz. İngilizce öğrenmeye başladığımda beni en çok duraksatan konulardan biri tam da bu noktada ortaya çıktı: İngilizcede "yapmak" anlamına gelen iki farklı fiil var ve biri yerine diğerini kullandığınızda cümle kulağa hemen garip geliyor. Bilgisayar mühendisliği okurken teknik doküman incelediğimde ya da yabancı arkadaşlarla yazıştığımda `make` ile `do` arasındaki ayrımı ezberden değil, arkasındaki mantıktan yakalamaya çalıştım. Bu yazıda öğrendiğim temel kuralı ve en sık kullanılan kalıpları sade bir şekilde paylaşıyorum.
+Türkçede hem yemek yapmak hem de ödev yapmak derken aynı fiili, yani "yapmak" fiilini kullanıyoruz. İngilizce öğrenenleri en çok duraksatan konulardan biri tam da bu noktada ortaya çıkar: İngilizcede "yapmak" anlamına gelen iki farklı fiil var ve biri yerine diğerini kullandığınızda cümle kulağa hemen garip geliyor. `make` ile `do` arasındaki ayrımı ezberlemek yerine arkasındaki mantığı kavramak işi çok kolaylaştırır. Bu yazıda bu temel kuralı ve en sık kullanılan kalıpları sade bir şekilde paylaşıyorum.
 
 ## Temel Mantık: Üretmek mi, Uygulamak mı?
 
