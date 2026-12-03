@@ -1,6 +1,6 @@
 ---
 title: "Make mi, Do mu?"
-description: "İngilizcede sık karıştırılan make ve do fiillerinin temel farkını, kalıplaşmış ifadeleri ve akılda kalıcı ipuçlarını örneklerle öğren."
+description: "İngilizcede sık karıştırılan make ve do fiillerinin temel farkını, kalıplaşmış ifadeleri ve akılda kalıcı ipuçlarını örneklerle öğrenin."
 date: 2026-11-21
 category: ingilizce
 tags: ["ingilizce", "dilbilgisi", "kelimeler"]
