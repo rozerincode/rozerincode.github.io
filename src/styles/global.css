@@ -9,31 +9,34 @@
 }
 
 /* ==========================================================
-   Tema değişkenleri — pembe palet (açık) + mürdüm (koyu)
+   Tema değişkenleri — açık (beyaz + mavi/mor) ve koyu (gece)
    ========================================================== */
 :root {
-  --bg: #f7c6d3;
-  --bg-soft: #fbdbe4;
+  --bg: #fafafa;
+  --bg-soft: #f4f4f5;
   --surface: #ffffff;
-  --surface-soft: #fdeef3;
-  --ink: #6b1436;
-  --ink-soft: #8a2e52;
-  --accent: #d6336c;
+  --surface-soft: #eef0fb;
+  --ink: #18181b;
+  --ink-soft: #52525b;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-3: #0ea5e9;
   --accent-ink: #ffffff;
-  --border: rgba(107, 20, 54, 0.14);
-  --shadow: 0 1px 2px rgba(107, 20, 54, 0.06), 0 8px 24px rgba(107, 20, 54, 0.08);
-  --shadow-lg: 0 2px 4px rgba(107, 20, 54, 0.08), 0 16px 40px rgba(107, 20, 54, 0.14);
-  --code-bg: #fdf4f7;
-  /* Üst bölüm arka planı: nokta deseni + yumuşak ışıma */
-  --dot: rgba(107, 20, 54, 0.16);
-  --glow-a: rgba(214, 51, 108, 0.16);
-  --glow-b: rgba(255, 255, 255, 0.45);
+  --border: rgba(24, 24, 27, 0.1);
+  --shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px rgba(24, 24, 27, 0.06);
+  --shadow-lg: 0 2px 4px rgba(24, 24, 27, 0.06), 0 16px 40px rgba(79, 70, 229, 0.12);
+  --code-bg: #f6f8fa;
+  /* Üst bölüm arka planı: ince ızgara + mavi/mor ışıma */
+  --grid-line: rgba(24, 24, 27, 0.08);
+  --glow-a: rgba(99, 102, 241, 0.22);
+  --glow-b: rgba(14, 165, 233, 0.16);
+  --glow-c: rgba(168, 85, 247, 0.16);
   /* Terminal penceresi (iki temada da koyu) */
-  --term-bg: #4a0f28;
-  --term-bar: #3a0b1f;
-  --term-ink: #fbe3eb;
-  --term-dim: #e2a8bd;
-  --term-accent: #ff8fb3;
+  --term-bg: #0f1222;
+  --term-bar: #090b16;
+  --term-ink: #e4e7f5;
+  --term-dim: #9aa3c7;
+  --term-accent: #a5b4fc;
 
   --radius: 16px;
   --radius-sm: 10px;
@@ -47,23 +50,26 @@
 /* Koyu tema sadece ekranda; yazdırma/PDF her zaman açık temayla çıkar */
 @media screen {
 :root[data-theme='dark'] {
-  --bg: #24101a;
-  --bg-soft: #2e1422;
-  --surface: #371a29;
-  --surface-soft: #3f1f30;
-  --ink: #fbe3eb;
-  --ink-soft: #e2a8bd;
-  --accent: #ff6b9a;
-  --accent-ink: #24101a;
-  --border: rgba(251, 227, 235, 0.12);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.35);
-  --code-bg: #2a1320;
-  --dot: rgba(251, 227, 235, 0.12);
-  --glow-a: rgba(255, 107, 154, 0.14);
-  --glow-b: rgba(170, 70, 130, 0.16);
-  --term-bg: #1a0a12;
-  --term-bar: #12070d;
+  --bg: #09090f;
+  --bg-soft: #0f0f17;
+  --surface: #13131c;
+  --surface-soft: #1d1e2e;
+  --ink: #ededf2;
+  --ink-soft: #a1a1b3;
+  --accent: #818cf8;
+  --accent-2: #c084fc;
+  --accent-3: #38bdf8;
+  --accent-ink: #09090f;
+  --border: rgba(237, 237, 242, 0.1);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(99, 102, 241, 0.18);
+  --code-bg: #0d1117;
+  --grid-line: rgba(237, 237, 242, 0.06);
+  --glow-a: rgba(99, 102, 241, 0.3);
+  --glow-b: rgba(14, 165, 233, 0.18);
+  --glow-c: rgba(168, 85, 247, 0.22);
+  --term-bg: #0c0e1a;
+  --term-bar: #070812;
   color-scheme: dark;
 }
 }
@@ -96,9 +102,10 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Sayfanın üst kısmında ince nokta deseni ve yumuşak ışıma; aşağı doğru kaybolur */
+/* Sayfanın üstünde ince ızgara (mühendislik kâğıdı) ve mavi/mor ışıma; aşağı doğru kaybolur */
 body {
   position: relative;
+  isolation: isolate;
 }
 
 body::before,
@@ -113,19 +120,22 @@ body::after {
 }
 
 body::before {
-  height: 720px;
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.6px);
-  background-size: 22px 22px;
+  height: 760px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
   background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, black 25%, transparent 72%);
-  mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, black 25%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 85% at 50% 0%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 85% at 50% 0%, black 30%, transparent 75%);
 }
 
 body::after {
-  height: 640px;
+  height: 760px;
   background:
-    radial-gradient(ellipse 45% 60% at 72% 30%, var(--glow-a), transparent 70%),
-    radial-gradient(ellipse 40% 55% at 22% 10%, var(--glow-b), transparent 70%);
+    radial-gradient(ellipse 34% 42% at 74% 32%, var(--glow-a), transparent 70%),
+    radial-gradient(ellipse 28% 36% at 88% 12%, var(--glow-b), transparent 70%),
+    radial-gradient(ellipse 30% 38% at 58% 52%, var(--glow-c), transparent 70%);
 }
 
 main {

@@ -5,7 +5,7 @@ import { CATEGORIES, type CategoryKey } from '../consts';
 import { getPosts } from '../utils';
 
 const posts = await getPosts();
-const latest = posts.slice(0, 3);
+const latest = posts.slice(0, 6);
 const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
   key,
   ...CATEGORIES[key],
@@ -18,7 +18,7 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
     <div class="container hero-inner">
       <div class="hero-text">
         <span class="eyebrow">Teknoloji &amp; İngilizce notları</span>
-        <h1>Merhaba, ben Rozerin.<br /><span class="hl">Öğrendiklerimi</span> buraya yazıyorum.</h1>
+        <h1>Merhaba, <span class="nw">ben Rozerin.</span><br /><span class="hl">Öğrendiklerimi</span> buraya yazıyorum.</h1>
         <p class="lede">
           Bilgisayar mühendisliği öğrencisiyim. Her yeni kavram küçük bir keşif; burada onları sade bir dille
           biriktiriyorum, belki senin de işine yarar.
@@ -73,28 +73,34 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
     </div>
   </section>
 
-  {
-    byCategory.map((c) => (
-      <section class="section">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2>{c.title}</h2>
-              <p>{c.description}</p>
-            </div>
-            <a class="link-arrow" href={`/kategori/${c.key}/`}>
-              {c.label} yazıları →
-            </a>
-          </div>
-          <div class="grid">
-            {c.posts.slice(0, 3).map((post) => (
-              <PostCard post={post} />
-            ))}
-          </div>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Konular</h2>
+          <p>Yazılar iki başlık altında toplanıyor.</p>
         </div>
-      </section>
-    ))
-  }
+      </div>
+      <ul class="topics">
+        {
+          byCategory.map((c) => (
+            <li class="topic">
+              <span class="topic-count">
+                {c.posts.length} yazı
+              </span>
+              <h3>
+                <a href={`/kategori/${c.key}/`}>{c.title}</a>
+              </h3>
+              <p>{c.description}</p>
+              <span class="topic-link" aria-hidden="true">
+                {c.label} yazıları →
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -115,10 +121,83 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .nw {
+    white-space: nowrap;
   }
 
   .hl {
-    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 35%, transparent) 62%);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topic {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .topic:hover,
+  .topic:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+
+  .topic-count {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .topic h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .topic h3 a {
+    text-decoration: none;
+  }
+
+  /* Kutunun tamamı tıklanabilir */
+  .topic h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  .topic p {
+    margin: 0;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+
+  .topic-link {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 0.9375rem;
   }
 
   .hero .lede {

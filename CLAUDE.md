@@ -74,10 +74,11 @@ Yazım kuralları:
 
 ## Tasarım kuralları
 
-- Pembe palet **korunacak** (kullanıcı kararı). Renkler sadece `global.css` içindeki CSS değişkenlerinden okunur. Sabit renk kodu yazma.
-  - Açık tema: `--bg #f7c6d3`, `--ink #6b1436`, `--ink-soft #8a2e52` (kontrast için koyulaştırıldı, açmayın), `--accent #d6336c`
-  - Koyu tema: `:root[data-theme='dark']` (mürdüm tonları). Tema `localStorage.theme` içinde saklanıyor.
-- `--accent` pembe zemin üzerinde küçük metin için yetersiz kontrast veriyor. Sadece vurgu, çizgi ve beyaz kart içinde kullan.
+- Palet (kullanıcı kararı, 2026-12-03): **açık beyaz zemin + mavi/mor vurgu**. Pembe zemin kullanıcı isteğiyle kaldırıldı, geri getirme. Renkler sadece `global.css` içindeki CSS değişkenlerinden okunur. Sabit renk kodu yazma.
+  - Açık tema: `--bg #fafafa`, `--ink #18181b`, `--ink-soft #52525b`, `--accent #4f46e5` (indigo), `--accent-2 #7c3aed` (mor), `--accent-3 #0ea5e9` (cyan)
+  - Koyu tema: `:root[data-theme='dark']` (gece mavisi/siyah, `--accent #818cf8`). Tema `localStorage.theme` içinde saklanıyor.
+  - `--accent` beyaz zeminde metin için yeterli kontrast veriyor (link, küçük etiket olabilir).
+- Arka plan: sayfa üstünde ince ızgara (`--grid-line`, 44px) + mavi/mor/cyan ışıma (`--glow-a/b/c`), aşağı doğru kaybolur. Başlıktaki "Öğrendiklerimi" accent→accent-2 gradyan metin. Devre çizgisi/kod parçası/kalın ızgara reddedildi; pembe nokta deseni de beğenilmedi.
 - Yazı tipi Poppins, **siteyle birlikte sunuluyor** (`@fontsource/poppins`, latin + latin-ext, 400/500/600/700). Google Fonts'a geri dönme (gizlilik). 4 dosya preload ediliyor, ölçüleri eşitlenmiş `'Poppins Fallback'` sayesinde CLS 0. Yeni bir yazı tipi ağırlığı eklenirse `BaseHead.astro` içine hem latin hem latin-ext import'unu ekle.
 - Kalite çıtası: Lighthouse'ta her kategori ≥ 95 (şu an 99–100). Büyük görsel ya da yerleşim değişikliğinden sonra ölç: `CHROME_PATH=... npx lighthouse@12 <url> --preset=desktop`.
 - Yerleşim: `.container` (1080px), yazılar `--prose` (68ch).
@@ -123,7 +124,7 @@ _Son güncelleme: 2026-11-29 (oturum kapanışı; Actions yeşil, açık PR yok,
 - 6 yazı: api-nedir, onbellek-cache, http-istek-yanit, used-to-would, make-do-farki, git-giris (kişisel kısım yok, kullanıcı isterse ekler)
 - Hakkımda ve Projeler sayfaları; kategori, etiket, RSS, sitemap, robots, 404, SEO/OG/JSON-LD
 - GitHub Actions ile otomatik yayın
-- Arka plan: sadece sayfa üstünde ince nokta deseni (`--dot`) + yumuşak ışıma (`--glow-a/b`), aşağı doğru kaybolur. Teknoloji hissi terminal ve mono detaylardan gelir. Devre çizgisi/kod parçası/kalın ızgara denendi, kullanıcı "profesyonel değil" dedi: geri getirme
+- Tasarım yenilendi (2026-12-03): pembe → beyaz + mavi/mor, ızgara + ışıma arka plan; ana sayfada tekrar eden kategori kartları yerine "Konular" kutuları, son 6 yazı
 - Özgeçmiş sayfası `/ozgecmis/` (menüde), "PDF olarak kaydet" = window.print, baskı CSS'i tek A4 sayfa ve her zaman açık tema. Hakkımda CV'deki gerçek bilgilerle güncellendi, LinkedIn eklendi (`SITE.linkedin`)
 - Fotoğraf Hakkımda başlığında ve Özgeçmiş başlığında. Özgeçmiş'te eğitim: Siirt Üniversitesi + Viranşehir Fen Lisesi (Şanlıurfa; mezuniyet yılı bilinmiyor)
 - Hakkımda'da profil fotoğrafı: `src/assets/rozerin.jpg` (kare kırpım, EXIF'siz), `astro:assets` ile WebP 2–8 kB. Ham fotoğraflar `.gitignore`'da
@@ -136,7 +137,8 @@ _Son güncelleme: 2026-11-29 (oturum kapanışı; Actions yeşil, açık PR yok,
 **Bekleyen**
 - [ ] Lise mezuniyet yılı (kullanıcı verirse `src/data/cv.ts`)
 - [ ] Issues'taki 7 yazı fikri (#2–#4, #6–#9)
-- [ ] Kullanıcı yeni sade arka planı canlıda görüp onaylayacak (nokta yoğunluğu/ışıma ince ayarı istenebilir)
+- [ ] Kullanıcı yeni beyaz + mavi/mor tasarımı canlıda görüp onaylayacak
+- [ ] `public/og-default.png` (paylaşım görseli) hâlâ pembe; yeni palete göre yeniden üretilmeli
 
 **Sonraya bırakılanlar (15+ yazıdan sonra)**
 - Site içi arama (Pagefind), yorumlar (giscus), kendi alan adı
