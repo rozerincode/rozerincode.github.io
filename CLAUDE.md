@@ -74,7 +74,7 @@ Yazım kuralları:
 
 ## Tasarım kuralları
 
-- Pembe palet **korunacak** (kullanıcı kararı). Renkler sadece `global.css` içindeki CSS değişkenlerinden okunur. Sabit renk kodu yazma.
+- Pembe palet **korunacak** (kullanıcı kararı, 2026-12-03'te yeniden teyit edildi). 2026-12-03'te iki yeniden tasarım denendi (beyaz + mavi/mor ızgara-ışıma; sıcak beyaz + liste düzeni), ikisi de "çok kötü" bulundu ve geri alındı. **Kullanıcı açıkça istemedikçe tasarıma, renge, düzene dokunma**; istenirse önce yerelde (`npm run build` + `npx astro preview`) göster, onay gelmeden push etme. Renkler sadece `global.css` içindeki CSS değişkenlerinden okunur. Sabit renk kodu yazma.
   - Açık tema: `--bg #f7c6d3`, `--ink #6b1436`, `--ink-soft #8a2e52` (kontrast için koyulaştırıldı, açmayın), `--accent #d6336c`
   - Koyu tema: `:root[data-theme='dark']` (mürdüm tonları). Tema `localStorage.theme` içinde saklanıyor.
 - `--accent` pembe zemin üzerinde küçük metin için yetersiz kontrast veriyor. Sadece vurgu, çizgi ve beyaz kart içinde kullan.
@@ -93,6 +93,7 @@ Yazım kuralları:
 - `PlaySmart` reposu private: Projeler sayfasında linksiz anılıyor. Kod linki eklenmez.
 - Commit mesajları Türkçe, sonunda `Co-Authored-By` satırı bulunur.
 - Uzak dal silme gibi geri alınamaz işlemler için kullanıcıdan onay al.
+- `git push` için kullanıcının açık onayı ("gönder") gerekir; Claude Code izin denetimi onaysız push'u engelliyor. Değişiklikleri önce yerelde commit et, kullanıcı localhost'ta bakıp "gönder" deyince push et.
 
 ## Çalışma düzeni (orkestra modu)
 
@@ -109,13 +110,13 @@ Yazım kuralları:
 
 ## Durum ve sıradaki işler
 
-_Son güncelleme: 2026-11-29 (oturum kapanışı; Actions yeşil, açık PR yok, çalışma alanı temiz. Bugün: GoatCounter, Git yazısı, Özgeçmiş + PDF, fotoğraf, sade arka plan, gh-pages silindi, uydurma cümleler temizlendi)_
+_Son güncelleme: 2026-12-03 (oturum kapanışı; Actions yeşil, açık PR yok, çalışma alanı temiz. Bugün: iki yeniden tasarım denendi ve geri alındı, pembe tasarım korunarak ana sayfa/Hakkımda hataları ve link alt çizgileri düzeltildi)_
 
 ### "Kaldığımız yerden devam edelim" denince
 
 1. `git pull` → `git status` temiz mi bak; `gh run list --limit 3` ve `gh pr list` ile yayın ve Dependabot durumunu kontrol et.
 2. Açık Dependabot PR'ı varsa: test yeşilse kullanıcıya birleştirmeyi öner, kırmızıysa nedenini teşhis et.
-3. Kullanıcıya aşağıdaki **Bekleyen** listesini kısaca hatırlat ve nereden başlamak istediğini sor. Varsayılan öneri: önce son arka planı beğenip beğenmediğini sor (ince ayar gerekebilir), sonra Issues'tan sıradaki yazı.
+3. Kullanıcıya aşağıdaki **Bekleyen** listesini kısaca hatırlat ve nereden başlamak istediğini sor. Varsayılan öneri: Issues'tan sıradaki yazı (#3 Arduino). Tasarım konusunu kullanıcı açmadıkça açma.
 4. Yeni yazıda düzen: agy taslak yazar (orkestra modu) → Claude doğruluk kontrolü → kullanıcı kendi deneyimini ekler → `Closes #N` ile commit.
 
 **Tamamlandı**
@@ -124,6 +125,7 @@ _Son güncelleme: 2026-11-29 (oturum kapanışı; Actions yeşil, açık PR yok,
 - Hakkımda ve Projeler sayfaları; kategori, etiket, RSS, sitemap, robots, 404, SEO/OG/JSON-LD
 - GitHub Actions ile otomatik yayın
 - Arka plan: sadece sayfa üstünde ince nokta deseni (`--dot`) + yumuşak ışıma (`--glow-a/b`), aşağı doğru kaybolur. Teknoloji hissi terminal ve mono detaylardan gelir. Devre çizgisi/kod parçası/kalın ızgara denendi, kullanıcı "profesyonel değil" dedi: geri getirme
+- 2026-12-03 düzeltmeleri (tasarım aynı): ana sayfada "Son yazılar"daki yazılar kategori bölümlerinde tekrar edilmiyor; başlıktaki "Öğrendiklerimi" vurgu şeridi kaldırıldı, başlık `text-wrap: balance`; footer'a LinkedIn eklendi, "Astro ile yapıldı" kaldırıldı; yazı açıklamalarında hitap "sen"; link alt çizgileri tek global stil (`global.css` içindeki `a`: 1px, soluk, offset 0.25em); Hakkımda'da İlgi alanları kutusu Özgeçmiş başlık stiline getirildi ve sayfa başlığıyla aynı hizadan başlıyor, İletişim'deki boşluk hatası düzeltildi
 - Özgeçmiş sayfası `/ozgecmis/` (menüde), "PDF olarak kaydet" = window.print, baskı CSS'i tek A4 sayfa ve her zaman açık tema. Hakkımda CV'deki gerçek bilgilerle güncellendi, LinkedIn eklendi (`SITE.linkedin`)
 - Fotoğraf Hakkımda başlığında ve Özgeçmiş başlığında. Özgeçmiş'te eğitim: Siirt Üniversitesi + Viranşehir Fen Lisesi (Şanlıurfa; mezuniyet yılı bilinmiyor)
 - Hakkımda'da profil fotoğrafı: `src/assets/rozerin.jpg` (kare kırpım, EXIF'siz), `astro:assets` ile WebP 2–8 kB. Ham fotoğraflar `.gitignore`'da
@@ -136,7 +138,7 @@ _Son güncelleme: 2026-11-29 (oturum kapanışı; Actions yeşil, açık PR yok,
 **Bekleyen**
 - [ ] Lise mezuniyet yılı (kullanıcı verirse `src/data/cv.ts`)
 - [ ] Issues'taki 7 yazı fikri (#2–#4, #6–#9)
-- [ ] Kullanıcı yeni sade arka planı canlıda görüp onaylayacak (nokta yoğunluğu/ışıma ince ayarı istenebilir)
+- [ ] (İsteğe bağlı) Hakkımda'da mobilde İlgi alanları kutusu sayfanın en altında; kullanıcı isterse başlığın altına alınabilir
 
 **Sonraya bırakılanlar (15+ yazıdan sonra)**
 - Site içi arama (Pagefind), yorumlar (giscus), kendi alan adı
