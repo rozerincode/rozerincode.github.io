@@ -62,8 +62,8 @@ const oneCikanlar = [
 
       <h2>İletişim</h2>
       <p>
-        Bir yazıyla ilgili sorun, önerin ya da bir hatayı fark ettiysen bana
-        <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a> ya da
+        Bir yazıyla ilgili sorun, önerin ya da bir hatayı fark ettiysen bana{' '}
+        <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a> ya da{' '}
         <a href={SITE.github} target="_blank" rel="noopener">GitHub</a> üzerinden ulaşabilirsin.
       </p>
     </div>
@@ -126,39 +126,59 @@ const oneCikanlar = [
     box-shadow: var(--shadow);
   }
 
+  /* Başlık: Özgeçmiş sayfasındaki bölüm başlıklarıyla aynı stil */
   .about-side h2 {
-    font-size: 1rem;
-    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-bottom: 10px;
+    margin-bottom: 4px;
+    border-bottom: 2px solid var(--accent);
   }
 
   .about-side ul {
     list-style: none;
     margin: 0 0 24px;
     padding: 0;
-    display: grid;
-    gap: 14px;
   }
 
   .about-side li {
     display: grid;
-    gap: 2px;
+    gap: 4px;
+    padding: 14px 0;
+  }
+
+  .about-side li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .about-side li strong {
     font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   .about-side li span {
     color: var(--ink-soft);
     font-size: 0.875rem;
+    line-height: 1.55;
   }
 
   .side-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 
-  .side-actions .btn-primary {
-    width: 100%;
+  .side-actions .btn {
     justify-content: center;
+    padding: 10px 16px;
+  }
+
+  .side-actions .btn-primary {
+    grid-column: 1 / -1;
   }
 
   @media (max-width: 640px) {
