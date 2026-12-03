@@ -1,6 +1,6 @@
 ---
 title: '"Used to" ile "Would" Farkı'
-description: İngilizcede geçmiş alışkanlıkları anlatan used to ve would yapılarının farklarını, kurallarını ve sık yapılan hataları öğrenin.
+description: İngilizcede geçmiş alışkanlıkları anlatan used to ve would yapılarının farklarını, kurallarını ve sık yapılan hataları öğren.
 date: 2026-10-28
 category: ingilizce
 tags:

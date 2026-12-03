@@ -1,6 +1,6 @@
 ---
 title: "Tarayıcıya Adres Yazınca Ne Olur?"
-description: "Tarayıcıya bir web adresi yazdığınızda DNS sorgusundan HTTP istek-yanıt döngüsüne ve HTTPS güvenliğine kadar arka planda neler olduğunu keşfedin."
+description: "Tarayıcıya bir web adresi yazdığında DNS sorgusundan HTTP istek-yanıt döngüsüne ve HTTPS güvenliğine kadar arka planda neler olduğunu keşfet."
 date: 2026-11-10
 category: teknoloji
 tags: ["internet", "tarayıcı", "http", "dns"]

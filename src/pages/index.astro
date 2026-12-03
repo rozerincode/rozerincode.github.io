@@ -11,6 +11,11 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
   ...CATEGORIES[key],
   posts: posts.filter((p) => p.data.category === key),
 }));
+// "Son yazılar"da görünen yazılar kategori bölümlerinde tekrar gösterilmez
+const latestIds = new Set(latest.map((p) => p.id));
+const sections = byCategory
+  .map((c) => ({ ...c, rest: c.posts.filter((p) => !latestIds.has(p.id)) }))
+  .filter((c) => c.rest.length > 0);
 ---
 
 <BaseLayout>
@@ -18,7 +23,7 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
     <div class="container hero-inner">
       <div class="hero-text">
         <span class="eyebrow">Teknoloji &amp; İngilizce notları</span>
-        <h1>Merhaba, ben Rozerin.<br /><span class="hl">Öğrendiklerimi</span> buraya yazıyorum.</h1>
+        <h1>Merhaba, <span class="nw">ben Rozerin.</span><br /><span class="hl">Öğrendiklerimi</span> buraya yazıyorum.</h1>
         <p class="lede">
           Bilgisayar mühendisliği öğrencisiyim. Her yeni kavram küçük bir keşif; burada onları sade bir dille
           biriktiriyorum, belki senin de işine yarar.
@@ -74,7 +79,7 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
   </section>
 
   {
-    byCategory.map((c) => (
+    sections.map((c) => (
       <section class="section">
         <div class="container">
           <div class="section-head">
@@ -87,7 +92,7 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
             </a>
           </div>
           <div class="grid">
-            {c.posts.slice(0, 3).map((post) => (
+            {c.rest.slice(0, 3).map((post) => (
               <PostCard post={post} />
             ))}
           </div>
@@ -115,10 +120,20 @@ const byCategory = (Object.keys(CATEGORIES) as CategoryKey[]).map((key) => ({
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .nw {
+    white-space: nowrap;
   }
 
   .hl {
-    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 35%, transparent) 62%);
+    background: linear-gradient(
+      transparent 58%,
+      color-mix(in srgb, var(--accent) 35%, transparent) 58%,
+      color-mix(in srgb, var(--accent) 35%, transparent) 84%,
+      transparent 84%
+    );
   }
 
   .hero .lede {
