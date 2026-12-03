@@ -140,6 +140,16 @@ svg {
 
 a {
   color: inherit;
+  /* Tüm alt çizgiler: ince, soluk, harflerden uzak; üstüne gelince koyulaşır */
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.25em;
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
 }
 
 h1,
@@ -378,13 +388,7 @@ a.badge:hover {
 
 .prose a {
   color: var(--ink);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-.prose a:hover {
-  color: var(--accent);
+  font-weight: 500;
 }
 
 .prose strong {
