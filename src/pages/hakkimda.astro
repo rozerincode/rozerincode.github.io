@@ -20,7 +20,8 @@ const oneCikanlar = [
 ---
 
 <BaseLayout title="Hakkımda" description="Rozerin Deveci kimdir, ne yapar ve bu blogu neden yazıyor?">
-  <div class="container page-hero about-hero">
+  <div class="container about">
+  <div class="page-hero about-hero">
     <Image class="avatar" src={foto} alt="Rozerin Deveci" width={132} height={132} densities={[1, 2]} loading="eager" />
     <div>
       <h1>Hakkımda</h1>
@@ -28,7 +29,6 @@ const oneCikanlar = [
     </div>
   </div>
 
-  <div class="container about">
     <div class="about-main prose">
       <p>
         Merhaba! Ben <strong>Rozerin Deveci</strong>, bilgisayar mühendisliği üçüncü sınıf öğrencisiyim. En çok
@@ -90,11 +90,23 @@ const oneCikanlar = [
 </BaseLayout>
 
 <style>
+  /* Sol sütun: başlık + metin; sağ sütun: kutu, başlıkla aynı hizadan başlar */
   .about {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 56px;
+    column-gap: 56px;
     align-items: start;
+  }
+
+  .about-hero,
+  .about-main {
+    grid-column: 1;
+  }
+
+  .about-side {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 56px;
   }
 
   .about-main > p:first-child {
@@ -197,11 +209,13 @@ const oneCikanlar = [
   @media (max-width: 880px) {
     .about {
       grid-template-columns: 1fr;
-      gap: 40px;
     }
 
     .about-side {
       position: static;
+      grid-column: 1;
+      grid-row: auto;
+      margin-top: 40px;
     }
   }
 </style>
