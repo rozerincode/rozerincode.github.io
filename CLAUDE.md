@@ -79,6 +79,7 @@ Yazım kuralları:
   - Koyu tema: `:root[data-theme='dark']` (mürdüm tonları). Tema `localStorage.theme` içinde saklanıyor.
 - `--accent` pembe zemin üzerinde küçük metin için yetersiz kontrast veriyor. Sadece vurgu, çizgi ve beyaz kart içinde kullan.
 - Yazı tipi Poppins, **siteyle birlikte sunuluyor** (`@fontsource/poppins`, latin + latin-ext, 400/500/600/700). Google Fonts'a geri dönme (gizlilik). 4 dosya preload ediliyor, ölçüleri eşitlenmiş `'Poppins Fallback'` sayesinde CLS 0. Yeni bir yazı tipi ağırlığı eklenirse `BaseHead.astro` içine hem latin hem latin-ext import'unu ekle.
+- Sitede **yazı sayısı gösterilmez** (kullanıcı kararı, 2026-12-06): yazılar sayfası, ana sayfa terminal kutusu (`ls konular/` gösterir) ve etiket sayfalarından kaldırıldı. Geri ekleme.
 - Kalite çıtası: Lighthouse'ta her kategori ≥ 95 (şu an 99–100). Büyük görsel ya da yerleşim değişikliğinden sonra ölç: `CHROME_PATH=... npx lighthouse@12 <url> --preset=desktop`.
 - Yerleşim: `.container` (1080px), yazılar `--prose` (68ch).
 - Mobil kırılımlar: 720px (menü hamburgere döner), 640px, 960px (içindekiler gizlenir).
@@ -110,7 +111,7 @@ Yazım kuralları:
 
 ## Durum ve sıradaki işler
 
-_Son güncelleme: 2026-12-06 (proje analizi yapıldı; teknik iyileştirmeler 64ef1d8 commit'inde. Push kullanıcının "gönder" onayını bekliyor olabilir: `git status -sb` ile kontrol et)_
+_Son güncelleme: 2026-12-06 (oturum kapanışı; Actions yeşil, açık PR yok, çalışma alanı temiz. Bugün: proje analizi, SEO/erişilebilirlik iyileştirmeleri, yazılara özel paylaşım görselleri, yazı sayıları kaldırıldı)_
 
 ### "Kaldığımız yerden devam edelim" denince
 
