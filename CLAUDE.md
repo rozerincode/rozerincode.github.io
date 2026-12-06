@@ -110,7 +110,7 @@ Yazım kuralları:
 
 ## Durum ve sıradaki işler
 
-_Son güncelleme: 2026-12-03 (oturum kapanışı; Actions yeşil, açık PR yok, çalışma alanı temiz. Bugün: iki yeniden tasarım denendi ve geri alındı, pembe tasarım korunarak ana sayfa/Hakkımda hataları ve link alt çizgileri düzeltildi)_
+_Son güncelleme: 2026-12-06 (proje analizi yapıldı; teknik iyileştirmeler 64ef1d8 commit'inde. Push kullanıcının "gönder" onayını bekliyor olabilir: `git status -sb` ile kontrol et)_
 
 ### "Kaldığımız yerden devam edelim" denince
 
@@ -133,9 +133,12 @@ _Son güncelleme: 2026-12-03 (oturum kapanışı; Actions yeşil, açık PR yok,
 - GoatCounter: kod adı `rozerincode`, panel rozerincode.goatcounter.com, canlıda sayım doğrulandı
 - Google Search Console: sahiplik doğrulandı (`SITE.googleVerification`), `sitemap-index.xml` gönderildi
 - Yazı tipi siteye gömüldü, Lighthouse 99–100, Dependabot + PR derleme testi
+- 2026-12-06 analiz sonrası (görünüm değişmedi): her yazıya otomatik paylaşım görseli `src/pages/og/[slug].png.ts` (satori + sharp, `/og/<slug>.png`; renkler global.css açık temayla elle eşit tutulur); JSON-LD'ye image/publisher; tek yazılık etiket sayfaları `noindex`, etiket sayfaları sitemap'te yok; sitemap'te yazılar için `lastmod` (`astro.config.mjs` frontmatter'dan okur); kategoriyle çakışan `ingilizce` etiketi kaldırıldı (kategori adını etiket olarak kullanma); mobil menü Escape/dışarı tıklama ile kapanır, tema düğmesinde `aria-pressed`, `theme-color` seçili temayı izler
 - Yazı planı: GitHub Issues #2–#9, `yazı fikri` etiketi (6 teknoloji, 2 İngilizce). Yazı yayınlanınca ilgili issue commit mesajında `Closes #N` ile kapatılır.
 
 **Bekleyen**
+- [ ] Yazılara kullanıcının kendi deneyim cümleleri (analizdeki en önemli madde; kullanıcı yazar, Claude uydurmaz)
+- [ ] Duyuru: LinkedIn metni / GitHub profil README'si (kullanıcı isterse). Yayından sonra LinkedIn Post Inspector ile önizleme yenilenebilir
 - [ ] Lise mezuniyet yılı (kullanıcı verirse `src/data/cv.ts`)
 - [ ] Issues'taki 7 yazı fikri (#2–#4, #6–#9)
 - [ ] (İsteğe bağlı) Hakkımda'da mobilde İlgi alanları kutusu sayfanın en altında; kullanıcı isterse başlığın altına alınabilir
