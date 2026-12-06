@@ -42,21 +42,8 @@ const sections = byCategory
         <div class="term-body">
           <p><span class="prompt" aria-hidden="true">$</span> whoami</p>
           <p class="out">rozerin</p>
-          <p><span class="prompt" aria-hidden="true">$</span> blog --ozet</p>
-          <dl class="out term-stats">
-            <div>
-              <dt>yazı</dt>
-              <dd>{posts.length}</dd>
-            </div>
-            {
-              byCategory.map((c) => (
-                <div>
-                  <dt>{c.label.toLocaleLowerCase('tr')}</dt>
-                  <dd>{c.posts.length}</dd>
-                </div>
-              ))
-            }
-          </dl>
+          <p><span class="prompt" aria-hidden="true">$</span> ls konular/</p>
+          <p class="out">{byCategory.map((c) => `${c.label.toLocaleLowerCase('tr')}/`).join('  ')}</p>
           <p aria-hidden="true"><span class="prompt">$</span> <span class="cursor"></span></p>
         </div>
       </div>
@@ -196,23 +183,6 @@ const sections = byCategory
 
   .out {
     color: var(--term-dim);
-  }
-
-  .term-stats {
-    margin: 2px 0 6px;
-  }
-
-  .term-stats div {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    max-width: 200px;
-  }
-
-  .term-stats dd {
-    margin: 0;
-    color: var(--term-ink);
-    font-weight: 700;
   }
 
   .cursor {
