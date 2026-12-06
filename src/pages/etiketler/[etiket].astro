@@ -22,7 +22,7 @@ interface Props {
 const { name, posts } = Astro.props;
 ---
 
-<BaseLayout title={`#${name}`} description={`"${name}" etiketli yazılar.`}>
+<BaseLayout title={`#${name}`} description={`"${name}" etiketli yazılar.`} noindex={posts.length < 2}>
   <div class="container page-hero">
     <span class="eyebrow">Etiket</span>
     <h1>#{name}</h1>

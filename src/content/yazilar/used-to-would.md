@@ -4,7 +4,6 @@ description: İngilizcede geçmiş alışkanlıkları anlatan used to ve would y
 date: 2026-10-28
 category: ingilizce
 tags:
-  - ingilizce
   - dilbilgisi
   - zamanlar
 ---

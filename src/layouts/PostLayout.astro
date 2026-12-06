@@ -14,6 +14,7 @@ const { post, prev, next, headings } = Astro.props;
 const { title, description, date, updated, category, tags } = post.data;
 const toc = headings.filter((h) => h.depth === 2);
 const cat = CATEGORIES[category];
+const ogImage = `/og/${post.id}.png`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -23,12 +24,14 @@ const jsonLd = {
   datePublished: date.toISOString(),
   dateModified: (updated ?? date).toISOString(),
   inLanguage: 'tr-TR',
+  image: new URL(ogImage, Astro.site).toString(),
   author: { '@type': 'Person', name: SITE.author, url: SITE.github },
+  publisher: { '@type': 'Person', name: SITE.author, url: SITE.github },
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
 };
 ---
 
-<BaseLayout title={title} description={description} type="article" publishedTime={date}>
+<BaseLayout title={title} description={description} type="article" publishedTime={date} image={ogImage}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
   <article class="post">

@@ -67,7 +67,7 @@ draft: false          # true ise üretimde yayınlanmaz
 ```
 
 Yazım kuralları:
-- Gövdede `#` (H1) yok; `##` ve `###` kullan. 3'ten fazla `##` varsa içindekiler kutusu otomatik çıkar.
+- Gövdede `#` (H1) yok; `##` ve `###` kullan. En az 3 `##` varsa içindekiler kutusu otomatik çıkar (960px altında gizli).
 - Ton: samimi, sade ama teknik olarak doğru. Bir benzetme, somut örnek, gerekirse dil etiketli kod bloğu, bir `>` ipucu kutusu ve sonda `## Kısaca` (3–5 madde).
 - Emoji yok. Siteler arası iç linkler `/yazilar/<slug>/` biçiminde.
 - Yeni kategori eklemek için hem `content.config.ts` içindeki `z.enum` hem `consts.ts` içindeki `CATEGORIES` güncellenmeli.

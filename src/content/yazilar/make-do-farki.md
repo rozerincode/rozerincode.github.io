@@ -3,7 +3,7 @@ title: "Make mi, Do mu?"
 description: "İngilizcede sık karıştırılan make ve do fiillerinin temel farkını, kalıplaşmış ifadeleri ve akılda kalıcı ipuçlarını örneklerle öğren."
 date: 2026-11-21
 category: ingilizce
-tags: ["ingilizce", "dilbilgisi", "kelimeler"]
+tags: ["dilbilgisi", "kelimeler"]
 ---
 
 Türkçede hem yemek yapmak hem de ödev yapmak derken aynı fiili, yani "yapmak" fiilini kullanıyoruz. İngilizce öğrenenleri en çok duraksatan konulardan biri tam da bu noktada ortaya çıkar: İngilizcede "yapmak" anlamına gelen iki farklı fiil var ve biri yerine diğerini kullandığınızda cümle kulağa hemen garip geliyor. `make` ile `do` arasındaki ayrımı ezberlemek yerine arkasındaki mantığı kavramak işi çok kolaylaştırır. Bu yazıda bu temel kuralı ve en sık kullanılan kalıpları sade bir şekilde paylaşıyorum.

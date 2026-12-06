@@ -1,6 +1,6 @@
 ---
 title: "Git'e Giriş: Commit, Push ve Branch Mantığı"
-description: "Sürüm kontrolü mantığını, Git ile GitHub arasındaki farkı ve add, commit, push, branch adımlarını yeni başlayanlar için sade bir dille anlatan rehber."
+description: "Sürüm kontrolü mantığı, Git ile GitHub farkı ve add, commit, push, branch adımları: yeni başlayanlar için sade bir Git rehberi."
 date: 2026-11-29
 category: teknoloji
 tags: ["git", "github", "sürüm-kontrolü"]
